@@ -1,9 +1,9 @@
-# 🏛️ Blueprint Architetturale Ufficiale — AppLogSolutionsWeb
+# 🏛️ Blueprint Architetturale Ufficiale — LogiDesk
 
-> **Piattaforma Logistica Modulare e Multi-Committente Dual Mode**  
-> **Proprietà**: Loge Solution (Vettore Operativo)  
-> **Stato Documento**: SINGLE SOURCE OF TRUTH ARCHITETTURALE (v4.2 Enterprise DDD Edition)  
-> **Ultimo Aggiornamento**: Luglio 2026
+> **Piattaforma Logistica Modulare, Distribuibile a Più Aziende e Multi-Committente**
+> **Prodotto**: indipendente dall'identità dell'azienda utilizzatrice; istanza operativa mono-azienda
+> **Stato Documento**: SINGLE SOURCE OF TRUTH ARCHITETTURALE (v4.3 LogiDesk Revision)
+> **Ultimo Aggiornamento**: 1 novembre 2026
 
 ---
 
@@ -20,7 +20,7 @@
 9. [Pipeline Specifiche: DNR Frutta e Latte](#9-pipeline-specifiche-dnr-frutta-e-latte) `[STATO ATTUALE CONFERMATO]`
 10. [Pipeline Specifiche: CATTEL, GRAN CHEF e Altri](#10-pipeline-specifiche-cattel-gran-chef-e-altri) `[STATO ATTUALE CONFERMATO]`
 11. [Punti di Consegna e Modello Geografico](#11-punti-di-consegna-e-modello-geografico) `[DEBITO TECNICO]`
-12. [Identità della Fermata (pointUUID)](#12-identità-della-fermata-pointuuid) `[IPOTESI DA VALIDARE]`
+12. [Identità della Fermata (stop_id)](#12-identità-della-fermata-stop_id) `[ARCHITETTURA TARGET APPROVATA]`
 13. [Modello dei Viaggi (Iniziali, Operativi, Commerciali, Fatturabili)](#13-modello-dei-viaggi-iniziali-operativi-commerciali-fatturabili) `[DEBITO TECNICO]`
 14. [Documenti di Viaggio (Originali vs Placeholder)](#14-documenti-di-viaggio-originali-vs-placeholder) `[STATO ATTUALE PARZIALE]`
 15. [Presenze e Operatività Autisti](#15-presenze-e-operatività-autisti) `[STATO ATTUALE CONFERMATO]`
@@ -43,7 +43,7 @@
 ## 1. SCOPO E PRINCIPI DI VERIFICA `[STATO ATTUALE CONFERMATO]`
 
 ### 1.1 Scopo del Blueprint
-`ARCHITECTURE.md` è il **documento unico di riferimento tecnico (Single Source of Truth)** per la piattaforma AppLogSolutionsWeb. Disciplina la struttura attuale del software, isola il debito tecnico esistente e definisce la traiettoria di evoluzione futura verso un'architettura multi-tenant ed AI-orchestrated.
+`ARCHITECTURE.md` è il documento di riferimento tecnico di LogiDesk. Disciplina la struttura attuale, isola il debito ereditato e definisce la traiettoria verso un prodotto distribuibile a più aziende, con una singola Azienda per installazione e più committenti isolati al suo interno.
 
 ### 1.2 Tassonomia delle Classificazioni Obbligatorie
 Ogni sezione e concetto all'interno di questo blueprint è tassativamente marcato con uno dei 6 livelli di maturità architetturale:
@@ -58,11 +58,11 @@ Ogni sezione e concetto all'interno di questo blueprint è tassativamente marcat
 
 ## 2. VISIONE DEL PROGETTO `[EVOLUZIONE FUTURA]`
 
-**AppLogSolutionsWeb** non è un semplice gestionale monolitico di bolle.  
-È una **piattaforma logistica modulare di proprietà di Loge Solution**, concepita per governare il ciclo di vita end-to-end del servizio distributivo su strada:
+**LogiDesk** non è un semplice gestionale monolitico di bolle.
+È una **piattaforma logistica modulare utilizzabile da aziende indipendenti**, concepita per governare il ciclo di vita end-to-end del servizio distributivo su strada:
 1. Ingestione ed elaborazione automatica delle bolle e dei DDT dei committenti (PDF, Excel, TXT);
 2. Geolocalizzazione, raggruppamento e ottimizzazione degli itinerari via Google Maps ed OR-Tools;
-3. Assegnazione operativa dei viaggi ai veicoli ed agli autisti di Loge Solution;
+3. Assegnazione operativa dei viaggi ai veicoli ed agli autisti dell'Azienda utilizzatrice;
 4. Esecuzione sul campo tramite mappe interattive e tracciamento dello stato delle consegne via Web App;
 5. Gestione del personale, presenze autisti, navette e riepilogo ore lavorate;
 6. Fatturazione contabile dei corrispettivi spettanti al vettore e rendicontazione dei KPI;
@@ -74,8 +74,8 @@ Ogni sezione e concetto all'interno di questo blueprint è tassativamente marcat
 
 In linea con i principi di Domain-Driven Design (DDD), il sistema separa nettamente i due domini principali:
 
-### 3.1 Bounded Context 1: Loge Solution (Società Proprietaria e Vettore Operativo)
-Loge Solution è la società che detiene la proprietà della piattaforma tecnologica ed esegue il trasporto merci. Loge Solution governa:
+### 3.1 Bounded Context 1: Azienda utilizzatrice
+L'Azienda è l'organizzazione che utilizza LogiDesk ed esegue o governa il servizio logistico. Ogni installazione governa:
 * L'applicazione web, i server ed i servizi Cloud Functions;
 * La flotta veicoli (targhe, capienza, manutenzioni);
 * Il personale autisti (presenze, turni, straordinari, ferie);
@@ -84,7 +84,7 @@ Loge Solution è la società che detiene la proprietà della piattaforma tecnolo
 * La fatturazione dei servizi di trasporto emessa verso i committenti.
 
 ### 3.2 Bounded Context 2: Committenti / Clients (Tenants Paritetici)
-I committenti (**DNR, CATTEL, GRAN CHEF, BAUER, HOTEL**, ecc.) sono i clienti commerciali di Loge Solution. I committenti:
+I committenti (**DNR, CATTEL, GRAN CHEF, BAUER, HOTEL**, ecc.) sono clienti commerciali dell'Azienda utilizzatrice. I committenti:
 * Forniscono le merci ed i documenti di trasporto (DDT, ordini, file sorgente PDF/Excel);
 * Forniscono le anagrafiche dei propri clienti finali e i punti di destinazione;
 * Richiedono vincoli orari e istruzioni di consegna;
@@ -104,7 +104,11 @@ I committenti (**DNR, CATTEL, GRAN CHEF, BAUER, HOTEL**, ecc.) sono i clienti co
    * `puntoDiConsegna`: Destinazione fisica sul territorio (Indirizzo / Coordinate GPS).
 3. **Canali DNR**: `DNR_FRUTTA` e `DNR_LATTE` sono rappresentati come `tenantId = "DNR"` con `sourceChannel = "FRUTTA"` o `sourceChannel = "LATTE"`.
 4. **Divieto Fallback Automatico**: Se un dato arriva senza `tenantId`, deve essere bloccato o posto in quarantena (`processing_jobs_quarantine`), **mai assegnato automaticamente a DNR**.
-5. **Proprietà del Viaggio Operativo**: Il viaggio finale appartiene a Loge Solution e potrà contenere fermate di più committenti (viaggi misti), ma ogni singola fermata mantiene la propria appartenenza commerciale.
+5. **Proprietà del Viaggio Operativo**: Il viaggio finale appartiene all'Azienda utilizzatrice e potrà contenere fermate di più committenti (viaggi misti), ma ogni singola fermata mantiene la propria appartenenza commerciale.
+6. **Punti sempre Tenant-Scoped**: lo stesso indirizzo fisico servito da due committenti produce due Punti di Consegna distinti. Qualunque ottimizzazione di co-locazione avviene soltanto sulle Fermate Giornaliere e non fonde i master.
+7. **DDT non universale**: il Profilo di Importazione dichiara le capacità del formato; una consegna può esistere senza DDT quando la sorgente fornisce direttamente i punti giornalieri.
+8. **Override giornalieri**: contatti, telefoni, note e finestre temporali della singola data sono memorizzati sulla Fermata Giornaliera e prevalgono nel routing/output senza modificare automaticamente l'anagrafica.
+9. **Nessun auto-risanamento**: le letture runtime sono fail-closed nello scope esplicito. Correzioni cross-tenant richiedono audit/migrazione separati e non sono effetti collaterali di una normale richiesta applicativa.
 
 ---
 
@@ -112,19 +116,19 @@ I committenti (**DNR, CATTEL, GRAN CHEF, BAUER, HOTEL**, ecc.) sono i clienti co
 
 | Dominio Dati | Source of Truth | Natura Architetturale | Note e Visibilità |
 | --- | --- | --- | --- |
-| **Autisti e Personale** | Loge Solution | Globale Aziendale | Gestiti centralmente (`autisti`). Condivisi tra committenti. |
-| **Automezzi e Targhe** | Loge Solution | Globale Aziendale | Gestiti centralmente (`automezzi`). Assegnati ai viaggi. |
-| **Presenze e Orari** | Loge Solution | Globale Aziendale | Dati HR autisti (`presenze`). Proprietà Loge Solution. |
-| **Utenti e Ruoli** | Loge Solution | Globale Aziendale | Autenticazione e ruoli di accesso (`users`). |
+| **Autisti e Personale** | Azienda | Globale Aziendale | Gestiti centralmente (`autisti`). Condivisi tra committenti. |
+| **Automezzi e Targhe** | Azienda | Globale Aziendale | Gestiti centralmente (`automezzi`). Assegnati ai viaggi. |
+| **Presenze e Orari** | Azienda | Globale Aziendale | Dati HR autisti (`presenze`). Proprietà dell'Azienda. |
+| **Utenti e Ruoli** | Azienda | Globale Aziendale | Autenticazione e ruoli di accesso (`users`). |
 | **Anagrafica Punti DNR** | DNR | Tenant-Specifico | `clienti/DNR/raccolta clienti`. Codici cliente e note DNR. |
 | **Anagrafica Punti Cattel**| CATTEL | Tenant-Specifico | `clienti/CATTEL/raccolta clienti`. Codici cliente Cattel. |
 | **Anagrafica GranChef** | GRAN CHEF | Tenant-Specifico | `clienti/GRAN CHEF/raccolta clienti`. Codici GranChef. |
 | **DDT e Documenti** | Committente | Tenant-Specifico | Merci, colli, peso, numero DDT. |
 | **File Sorgente Importati**| Committente | Tenant-Specifico | PDF, Excel, TXT conservati nei bucket Storage. |
 | **Viaggi Iniziali** | Sorgente Importata | Temporanei / Logici | Zone o giri proposti originariamente dai committenti. |
-| **Viaggi Operativi Finali**| Loge Solution | Aziendale Operativo | Itinerari reali ottimizzati ed eseguiti dai veicoli. |
-| **Fatturazione** | Loge Solution | Aziendale Commerciale| Rendicontazione corrispettivi spettanti al vettore. |
-| **Cache Distanze GCP** | Loge Solution | Tecnica Globale | Cache condivisa delle matrici di distanza e percorsi reali. |
+| **Viaggi Operativi Finali**| Azienda | Aziendale Operativo | Itinerari reali ottimizzati ed eseguiti dai veicoli. |
+| **Fatturazione** | Azienda | Aziendale Commerciale| Rendicontazione corrispettivi spettanti all'Azienda. |
+| **Cache Distanze GCP** | Azienda | Tecnica Globale | Cache condivisa delle matrici di distanza e percorsi reali. |
 
 ---
 
@@ -150,7 +154,7 @@ flowchart TD
         GEN["Generator Report & Mappe HTML Autista"]
     end
 
-    subgraph LOGESOLUTION ["LOGE SOLUTION CORE (Vettore Operativo)"]
+    subgraph COMPANY ["AZIENDA UTILIZZATRICE"]
         USERS["Gestione Utenti & Auth"]
         HR["Presenze Autisti & Mezzi"]
         TRIPS["Viaggi Operativi Finali"]
@@ -168,7 +172,7 @@ flowchart TD
     OPT --> TRIPS
     TRIPS --> GEN
     TRIPS --> BILL
-    USERS --> LOGESOLUTION
+    USERS --> COMPANY
     HR --> TRIPS
 ```
 
@@ -195,13 +199,13 @@ flowchart TD
 ## 8. PIPELINE UFFICIALE DEI DATI `[STATO ATTUALE PARZIALE]`
 
 ```text
-[Acquisizione File Input]
+[Acquisizione Lista Consegne / DDT / File Input]
           │
           ▼
 [1. Context Identification] ──► Normalizzazione rawTenant & rawSourceChannel
           │
           ▼
-[2. Parsing Adapter] ────────► Estratti DDT, Punti, Merci, Colli, Peso, Orari
+[2. Parsing Adapter] ────────► Punti obbligatori; DDT/Merci/Colli/Peso solo se previsti dal profilo
           │
           ▼
 [3. Anagrafica & Geo] ───────► Geocoding Google Maps / Lookup Firestore Raccolta Clienti
@@ -243,22 +247,21 @@ flowchart TD
 
 ---
 
-## 11. PUNTI DI CONSEGNA E MODELLO GEOGRAFICO `[DEBITO TECNICO]`
+## 11. PUNTI DI CONSEGNA E MODELLO GEOGRAFICO `[ARCHITETTURA TARGET APPROVATA]`
 
-Un **Punto di Consegna** è la destinazione fisica reaching sul territorio (es. bar, ristorante, scuola).  
-`[DEBITO TECNICO]`: Attualmente, se Cattel e GranChef servono lo stesso ristorante allo stesso indirizzo, esistono due documenti distinti in Firestore (`clienti/CATTEL/raccolta clienti` e `clienti/GRAN CHEF/raccolta clienti`).
+Un **Punto di Consegna** è la destinazione anagrafica tenant-scoped raggiunta sul territorio (es. bar, ristorante, scuola). Se Cattel e GranChef servono lo stesso ristorante allo stesso indirizzo, i due documenti distinti sono il comportamento corretto: conservano codici, contatti, prodotti e regole commerciali differenti. Un eventuale riconoscimento della medesima sosta fisica appartiene al Journey Engine e non autorizza la fusione dei master.
 
 ---
 
-## 12. IDENTITÀ DELLA FERMATA (pointUUID) `[IPOTESI DA VALIDARE]`
+## 12. IDENTITÀ DELLA FERMATA (`stop_id`) `[ARCHITETTURA TARGET APPROVATA]`
 
-`[DEBITO TECNICO / CRITICO]`: Nel codice attuale, l'ID di una fermata viene generato in modo volatile o basato sull'indice dell'array sequenziale. Se una fermata viene spostata tra due viaggi, perde la sua identità storica.
+Il Punto di Consegna usa `punto_id`; la Fermata Giornaliera usa un distinto `stop_id` immutabile. Il runtime corrente deve essere auditato per verificare dove l'identità sia ancora volatile o basata sull'indice dell'array.
 
-### Architettura Target Proposal (`pointUUID`):
-Ogni fermata generata durante l'ingestione deve ricevere un **UUID immutabile** (`pointUUID`):
+Contratto target minimo della fermata:
 ```json
 {
-  "pointUUID": "f81d4fae-7dec-11d0-a765-00a0c91e6bf6",
+  "stop_id": "f81d4fae-7dec-11d0-a765-00a0c91e6bf6",
+  "punto_id": "DP000157",
   "tenantId": "CATTEL",
   "sourceChannel": "EXCEL_CATTEL",
   "importJobId": "job_20260725_001",
@@ -272,10 +275,11 @@ Ogni fermata generata durante l'ingestione deve ricevere un **UUID immutabile** 
 ## 13. MODELLO DEI VIAGGI (INIZIALI, OPERATIVI, COMMERCIALI, FATTURABILI) `[DEBITO TECNICO]`
 
 1. **Viaggio Iniziale**: Raggruppamento o giro proposto dal committente (es. foglio Excel Cattel).
-2. **Viaggio Operativo Finale**: Itinerario reale deciso ed eseguito dai veicoli Loge Solution.
-3. **Viaggio Commerciale / Fatturabile**: Rendicontazione contabile del servizio reso al committente.
-   * `[DEBITO TECNICO]`: Attualmente i viaggi sono memorizzati in Firestore sotto `clienti/{tenant}/viaggi ddt`. Questo impedisce i viaggi operativi multi-committente misti.
-   * *Architettura Target*: Spostamento dei viaggi operativi a livello radice aziendale (`viaggi_operativi/{viaggio_id}`), con attributo `tenantId` memorizzato all'interno di ciascuna fermata dell'array.
+2. **Viaggio Operativo Finale**: Itinerario reale deciso ed eseguito dai veicoli dell'Azienda utilizzatrice.
+3. **Viaggio Commerciale**: vista delle consegne attribuite a un singolo committente.
+4. **Viaggio Virtuale Fatturabile**: percorso contrattuale con le sole consegne del committente.
+   * `[DA AUDITARE]`: l'utente dichiara che il runtime permette già viaggi misti; schema, persistenza e lineage devono essere certificati.
+   * *Architettura Target*: il viaggio operativo appartiene all'Azienda e ogni fermata conserva `tenantId`, `punto_id` e `stop_id`. Il percorso Firestore definitivo richiede un incarico di cutover.
 
 ---
 
@@ -290,13 +294,15 @@ Ogni fermata generata durante l'ingestione deve ricevere un **UUID immutabile** 
 
 * **Presenze HR**: Gestite nella collezione globale radice `presenze`. Registrano entrata, uscita, pausa, straordinari e giustificativi.
 * **Assegnazione Mezzi & Navette**: L'autista seleziona il mezzo (`automezzi`) e la giornata logistica.
-* **Separazione**: Le presenze appartengono a Loge Solution e sono totalmente indipendenti dai committenti.
+* **Separazione**: Le presenze appartengono all'Azienda utilizzatrice e sono totalmente indipendenti dai committenti.
 
 ---
 
 ## 16. FATTURAZIONE E VALORE COMMERCIALE `[STATO ATTUALE PARZIALE]`
 
-* **Engine Fatturazione V2**: Calcola i corrispettivi dovuti dai committenti a Loge Solution.
+* **Pagina canonica**: `fatturazione_committenti.html` è l'unico ingresso pubblico alla gestione fatture e contiene il motore precedentemente sviluppato come `fatturazione_v2.html`.
+* **Rimozione doppione**: la vecchia pagina omonima di gestione committenti viene eliminata dal runtime; le capacità non duplicate ancora necessarie devono essere ricollocate prima della cancellazione, senza mantenere due fonti di configurazione.
+* **Engine Fatturazione**: calcola i corrispettivi dovuti dai committenti all'Azienda utilizzatrice.
 * **Unità di Calcolo**: Giornata, viaggio, punto di consegna, numero DDT, colli, peso (kg), km percorsi, navette e supplementi.
 * **Principio Inviolabile**: La riorganizzazione operativa dei viaggi non deve mai alterare il calcolo contabile dei servizi commerciali resi a ciascun committente.
 
@@ -322,10 +328,10 @@ Ogni fermata generata durante l'ingestione deve ricevere un **UUID immutabile** 
 ```text
 Firestore Root
 │
-├── users/                     [Globale Aziendale Loge Solution]
-├── autisti/                   [Globale Aziendale Loge Solution]
-├── automezzi/                 [Globale Aziendale Loge Solution]
-├── presenze/                  [Globale Aziendale Loge Solution]
+├── users/                     [Globale Aziendale]
+├── autisti/                   [Globale Aziendale]
+├── automezzi/                 [Globale Aziendale]
+├── presenze/                  [Globale Aziendale]
 ├── viaggi/                    [Globale Operativo Autisti]
 │
 └── clienti/                   [Sottocollezioni Tenant-Specifiche]
@@ -428,10 +434,10 @@ L'**Orchestratore Centrale AI** è una componente di evoluzione futura destinata
 ## 24. ROADMAP ARCHITETTURALE `[ARCHITETTURA TARGET APPROVATA]`
 
 * **Fase A — Sicurezza Ambienti & Governance**: Messa in sicurezza CI/CD e CLI (in corso).
-* **Fase B — Data Lineage & `pointUUID`**: Introduzione degli UUID immutabili per le fermate.
+* **Fase B — Data Lineage**: Separazione di `punto_id` e `stop_id` immutabile.
 * **Fase C — Normalizzazione TenantContext**: Unificazione della gestione `tenantId`/`sourceChannel`.
 * **Fase D — Viaggi Operativi Multi-Committente**: Migrazione dello schema viaggi a livello root aziendale.
-* **Fase E — Uniformazione Storage**: Migrazione dei report DNR sotto `DNR/REPORTS/{data}/`.
+* **Fase E — Uniformazione Storage**: decisione del percorso canonico e migrazione compatibile, senza privilegiare DNR.
 * **Fase F — Engine Fatturazione V3**: Supporto nativo per tariffe dinamiche e viaggi misti.
 * **Fase G — Orchestratore AI**: Introduzione del motore centrale di orchestrazione file.
 
@@ -440,10 +446,12 @@ L'**Orchestratore Centrale AI** è una componente di evoluzione futura destinata
 ## 25. DEBITO TECNICO PRINCIPALE `[DEBITO TECNICO]`
 
 1. **🔴 CRITICO — Deploy Automatico GitHub Actions su Push Main**: Workflow `.github/workflows/deploy.yml` rilascia l'Hosting di Produzione su ogni push.
-2. **🔴 CRITICO — Assenza `pointUUID` Fermata**: Perdita di Data Lineage durante lo spostamento o la divisione dei viaggi.
-3. **🔴 CRITICO — Schema Viaggi Monocommittente**: Impossibilità di gestire viaggi operativi misti in Firestore.
+2. **🔴 CRITICO — Identità Fermata da certificare**: verificare che ogni spostamento o divisione conservi `stop_id` e lineage.
+3. **🔴 CRITICO — Persistenza Viaggi Misti da certificare**: la capacità è dichiarata presente, ma schema e regressioni non sono ancora provati.
 4. **🟠 ALTO — Asimmetria Storage DNR**: DNR salva nella root `REPORTS/` anziché sotto `DNR/REPORTS/`.
 5. **🟠 ALTO — Fallback Hardcoded DNR**: Presenza di `|| 'DNR'` nel backend Python e nel frontend JS.
+6. **🔴 CRITICO — Auto-Risanamento Cross-Tenant**: `_get_viaggio_doc_self_healing()` può cercare e spostare un viaggio da DNR durante una normale operazione. Deve essere sostituito da lookup strict e da strumenti di audit/migrazione espliciti.
+7. **🟠 ALTO — Identità Legacy nel Runtime**: cache PWA, logger, IndexedDB, release tag e nomi file contengono ancora denominazioni precedenti a LogiDesk. Gli identificatori persistenti devono essere migrati con compatibilità di lettura; gli ID infrastrutturali reali non possono essere rinominati con una semplice modifica locale.
 
 ---
 
@@ -469,24 +477,40 @@ L'**Orchestratore Centrale AI** è una componente di evoluzione futura destinata
 * **Rollback**: La modalità AI può essere disabilitata mantenendo disponibili i soli profili classici; non viene reintrodotto alcun fallback tenant.
 * **Migrazione**: Prima fase sul formato dei nuovi job nei path correnti, preservando in sola lettura la compatibilità con i job legacy. La migrazione dei path Firestore/Storage resta separata e richiede approvazione dedicata.
 
+### ADR-003: Revisione LogiDesk, Isolamento dei Punti, Runtime Strict e UI Fatturazione Unica
+* **Data**: 1 novembre 2026
+* **Stato**: Approvata dall'utente; implementazione runtime soggetta al Change Control per fasi.
+* **Contesto**: Nel runtime convivono nomi e identificatori della precedente applicazione, pagine duplicate, lookup che correggono implicitamente dati DNR e due pagine di fatturazione. Inoltre non tutti i committenti consegnano DDT: molti inviano soltanto liste standardizzate di punti con variazioni giornaliere.
+* **Decisione**:
+  1. LogiDesk è distribuibile a più aziende, ma ogni installazione serve una sola Azienda utilizzatrice con i propri committenti.
+  2. Ogni Punto di Consegna appartiene a un solo tenant, anche quando l'indirizzo coincide con quello di un altro tenant.
+  3. Il Profilo di Ingestione dichiara la modalità documentale; i profili certificati generano pulsanti rapidi, mentre l'AI interviene soltanto su formati nuovi/incerti e non nel normale uso quotidiano.
+  4. Note, contatti e orari eccezionali restano override della Fermata Giornaliera e prevalgono sul master solo per quella data.
+  5. Il preflight deve essere read-only/fail-closed; le regole definitive di sostituzione e rigenerazione restano un capitolo aperto per indicazioni future.
+  6. È vietato l'auto-risanamento runtime cross-tenant. Gli errori storici richiedono strumenti espliciti di audit/migrazione.
+  7. La sola pagina pubblica di fatturazione è `fatturazione_committenti.html`, basata sull'attuale motore V2; il vecchio file omonimo viene rimosso dopo aver ricollocato le capacità non duplicate indispensabili.
+* **Compatibilità**: nomi file Storage, IndexedDB, domini Auth e Project ID Firebase già esistenti sono identificatori persistenti o infrastrutturali. Vanno classificati e trattati con adapter/cutover; non possono essere rinominati distruttivamente né confusi con il branding pubblico.
+* **Alternative scartate**: fusione dei punti per indirizzo, AI invocata a ogni importazione, fallback o auto-migrazione DNR, mantenimento di due pagine di fatturazione.
+* **Rollback**: ripristino del codice tramite revert; nessuna cancellazione dati. Gli adapter legacy rimangono esclusivamente in lettura fino a certificazione del cutover.
+
 ---
 
 ## 27. GLOSSARIO E MATRICE TERMINOLOGICA `[STATO ATTUALE CONFERMATO]`
 
 | Termine | Definizione Architetturale | Valutazione Chiarezza |
 | --- | --- | --- |
-| **Loge Solution** | Società proprietaria della piattaforma tecnologica e vettore logistico operativo. | `[CHIARO]` |
+| **Azienda utilizzatrice** | Organizzazione che usa LogiDesk e governa i propri asset e processi logistici. | `[CHIARO]` |
 | **Committente / Tenant** | Cliente aziendale che commissiona i trasporti (DNR, Cattel, GranChef, Bauer). | `[CHIARO]` |
 | **tenantId** | Identificativo univoco del committente (es. `"DNR"`, `"CATTEL"`). | `[CHIARO]` |
 | **sourceChannel** | Canale documentale sorgente (es. `"FRUTTA"`, `"LATTE"`, `"EXCEL_CATTEL"`). | `[CHIARO]` |
 | **zonaLogistica** | Area geografica o giro distributivo (es. `"ZONA 1"`, `"CATTEL MESTRE"`). | `[CHIARO]` |
-| **puntoDiConsegna** | Destinazione fisica sul territorio identificata da indirizzo e coordinate GPS. | `[DA MIGLIORARE]` (Sovrapposto al codice cliente) |
-| **fermata** | Sosta fisica del veicolo per consegnare merce a uno o più DDT nello stesso punto. | `[AMBIGUO]` (Spesso confuso con la tappa o il punto) |
-| **viaggioIniziale** | Raggruppamento logico o zona proposta originariamente dal committente. | `[AMBIGUO]` (Sovrapposto alla zona) |
-| **viaggioOperativoFinale** | Itinerario reale deciso ed eseguito dai veicoli Loge Solution. | `[CHIARO]` |
+| **puntoDiConsegna** | Master commerciale tenant-scoped con identità, indirizzo e coordinate. | `[CHIARO]` |
+| **fermataGiornaliera** | Evento di consegna per data, collegato a un punto e identificato da `stop_id`. | `[CHIARO]` |
+| **viaggioIniziale** | Raggruppamento importato normalmente mono-committente. | `[CHIARO]` |
+| **viaggioOperativoFinale** | Itinerario reale deciso ed eseguito dai veicoli dell'Azienda utilizzatrice. | `[CHIARO]` |
 | **ORIGINAL_DDT** | Documento PDF originale estratto dai file sorgente. | `[CHIARO]` |
 | **DELIVERY_PLACEHOLDER** | Segnaposto A4 generato dal sistema per bolle cartacee fisiche. | `[CHIARO]` |
-| **pointUUID** | Identificativo immutabile della fermata per garantire il Data Lineage. | `[ARCHITETTURA TARGET]` |
+| **stop_id** | Identificativo immutabile della Fermata Giornaliera, distinto dal `punto_id`. | `[ARCHITETTURA TARGET APPROVATA]` |
 
 ---
 

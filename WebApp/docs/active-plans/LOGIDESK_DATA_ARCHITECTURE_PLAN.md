@@ -1,18 +1,25 @@
 # LOGIDESK DATA ARCHITECTURE PLAN
 
-**DOCUMENT ROLE**: Domain authority (Authoritative within Data Architecture scope)
+> **CLASSIFICAZIONE 2026-11-02: DA_MERGE**
+> Il documento è una proposta target transitoria. Non prevale sul registro
+> [../progetto/DECISIONI.md](../progetto/DECISIONI.md) e non prova lo stato del runtime.
+> I percorsi Storage e configurazione fatturazione restano aperti.
+
+**DOCUMENT ROLE**: Target data architecture proposal pending consolidation
 **Authority Scope**: Target Data Architecture, Master/Operational Data, Firestore/Storage target, Migration data policy
 **Upstream**: PROJECT_MANIFEST.md, DOMAIN_MODEL.md
 **Downstream**: LOGIDESK_INGESTION_AI_PLAN.md, LOGIDESK_JOURNEY_ARCHITECTURE.md, LOGIDESK_COMPANY_TENANT_MODEL.md
 **Related Agents**: IngestionAgent, PlanningAgent, ProjectOrchestratorAgent
-**Status**: ACTIVE
-**Version**: 1.0
-**Last Reviewed**: 24/08/2026
+**Status**: TRANSITIONAL — DA_MERGE
+**Version**: 1.1
+**Last Reviewed**: 01/11/2026
 
 Questo documento definisce la futura fondazione dati di LogiDesk. Stabilisce i principi, la terminologia, la struttura dati target, le politiche di migrazione, il ciclo di vita dei viaggi e il ruolo dell'AI, fungendo da bussola architetturale per le fasi implementative successive.
 
 > **NOTA ALIGNMENT**: `DOCUMENTATION_ALIGNMENT_REQUIRED`
-> Alcuni documenti precedenti (come `FIRESTORE_TARGET_SCHEMA.md` o porzioni di `ARCHITECTURE.md`) potrebbero presentare schemi target o nomenclature non perfettamente allineate con questa specifica, specialmente riguardo all'isolamento assoluto del nodo `aziende/{azienda_id}` rispetto alla root. Questo piano ha la precedenza gerarchica.
+> Alcuni documenti precedenti potrebbero presentare schemi target o nomenclature non
+> allineate. Le differenze devono essere risolte nel registro decisioni; questo piano
+> non ha più precedenza gerarchica autonoma.
 
 ## 1. PRINCIPI ARCHITETTURALI
 
@@ -36,7 +43,7 @@ Questo documento definisce la futura fondazione dati di LogiDesk. Stabilisce i p
 ## 2. TERMINOLOGIA CANONICA
 
 Per evitare ogni ambiguità all'interno del codice e del business, si adotta la seguente terminologia tassativa:
-- **AZIENDA**: L'azienda utilizzatrice di LogiDesk (es. AppLogSolutions) che acquista o usa il software.
+- **AZIENDA**: L'organizzazione indipendente che acquista, noleggia o usa LogiDesk e governa il proprio servizio logistico.
 - **TENANT / COMMITTENTE**: L'entità che affida i trasporti all'Azienda (es. DNR, Cattel, Gran Chef, DAC). È un cliente dell'Azienda.
 - **CLIENTE**: Il cliente finale (es. il ristorante, l'hotel, il supermercato) che riceve la merce. Non è il tenant.
 - **PUNTO_DI_CONSEGNA**: Il record anagrafico canonico e stabile che definisce una singola destinazione fisica di recapito (Master Data).
@@ -363,7 +370,7 @@ Sulla base dei tracciati di migrazione e dell'analisi runtime, lo stato logico-f
 *(Nota: Altre collection collaterali come `presenze`, `permessi`, `fatturazione` e `resi` sono state identificate in stato ibrido o cablate nei viaggi).*
 
 ### 2. FIRESTORE TARGET PHYSICAL TREE
-L'architettura definitiva assume il paradigma Company-First. Ogni entità appartiene rigidamente all'Azienda (Loge Solution) e, ove pertinente, viene partizionata per Tenant (Committente).
+L'architettura definitiva assume il paradigma Company-First. Ogni entità appartiene rigidamente all'Azienda utilizzatrice e, ove pertinente, viene partizionata per Tenant (Committente).
 
 ```text
 aziende/{azienda_id}
@@ -390,7 +397,7 @@ aziende/{azienda_id}
     ├── fermate_giornaliere/{stop_id}
     └── viaggi/{viaggio_id}
 ```
-*Raccomandazione:* Gli `utenti` restano company-scoped per permettere al vettore di assegnare un driver a più tenant. `mezzi` e `magazzini` sono company-scoped (Loge Solution) in quanto asset logistici trasversali.
+*Raccomandazione:* Gli `utenti` restano company-scoped per permettere all'azienda di assegnare un driver a più tenant. `mezzi` e `magazzini` sono company-scoped in quanto asset logistici trasversali.
 
 ### 3. CONFIGURATION MODEL PHYSICAL DESIGN
 Per permettere un'estendibilità orizzontale e un isolamento sicuro, la configurazione deve seguire il **MODEL B**: *Subcollection con documenti per modulo*.
@@ -417,16 +424,21 @@ Il `Punto di Consegna` rappresenta esclusivamente Master Data.
 
 ### 5. STOP / DAILY DELIVERY PHYSICAL MODEL
 La entità **Fermata Giornaliera** (`fermate_giornaliere/{stop_id}`) funge da Operational Data e deve vivere nello scope del tenant (sotto `tenants/{tenant_id}/fermate_giornaliere/{stop_id}`).
-- **Data Shape Target:** `tenant_id`, `punto_id` (reference), `source_document_id` (lineage), dati merce (ddt, colli, peso, bancali), `note_giornaliere`, `override_orari`, `priority`, `planning_status`.
+- **Data Shape Target:** `tenant_id`, `punto_id` (reference), `source_document_id` (lineage), dati merce opzionali (`ddt`, colli, peso, bancali), `note_giornaliere`, `contatto_override`, `telefono_override`, `override_orari`, `priority`, `planning_status`.
 - **Pro/Contro Posizionamento:** Collocandola come entità indipendente sotto tenant, si facilita la ricerca e l'aggregazione pre-viaggio. Aggregarla dentro il viaggio renderebbe complessa la fase di routing.
+- **Prevalenza Giornaliera:** gli override della fermata prevalgono nella distinta, nella mappa autista e nei vincoli del routing per la data specifica, ma non aggiornano automaticamente il master `punti_consegna`.
+- **DDT Opzionale:** il profilo dichiara capacità indipendenti, per esempio punti di consegna, DDT, righe prodotto e override giornalieri. L'assenza della capacità DDT non condiziona l'esistenza della fermata e non richiede un profilo rigido a tre valori.
 
-### 6. JOURNEY PHYSICAL MODEL (STRUTTURA BASE)
-I nuovi viaggi vivranno sotto: `aziende/{azienda_id}/tenants/{tenant_id}/viaggi/{viaggio_id}`.
-- **Regola iniziale (`SINGLE_TENANT_JOURNEY`):** Fino a delibera architetturale contraria nel modulo Journey Engine, ogni viaggio appartiene a un singolo tenant.
-- Se in futuro emergesse l'esigenza forte di "viaggi multi-tenant" reali (navette miste), l'entità verrà elevata a `aziende/{azienda_id}/viaggi/{viaggio_id}` referenziando fermate cross-tenant. Al momento la raccomandazione è Tenant-Scoped.
+### 6. JOURNEY PHYSICAL MODEL (OBIETTIVO APPROVATO)
+Il viaggio appartiene all'Azienda e il target è `aziende/{azienda_id}/viaggi/{viaggio_id}`.
+
+- può riferire fermate di uno o più committenti;
+- ogni fermata mantiene `tenant_id`, `punto_id` e provenienza;
+- un eventuale viaggio legacy sotto tenant resta compatibilità transitoria, non modello target;
+- il cutover richiede audit runtime, test e incarico separato.
 
 ### 7. BILLING CONFIG PHYSICAL MODEL
-Collocato in `tenants/{tenant_id}/configurazioni/fatturazione`:
+Percorso candidato, non ancora approvato: `tenants/{tenant_id}/configurazioni/fatturazione`.
 - **Campi minimi:** `enabled` (boolean), `model` (enum: PER_VIAGGIO, PER_CONSEGNA, PER_DDT, PER_KG, ecc.), `currency` (string), `rules` (map/array di regole), `effective_from` (timestamp), `version` (int), `status` (string).
 
 ### 8. COMPANY PROFILE PHYSICAL MODEL
@@ -519,13 +531,15 @@ Linee guida per Firestore/Storage Rules:
 | A3-D02 | Config document vs subcoll | Model A (Doc) vs Model B (Coll) | Model B (Subcollection) | Atomicità, query security e limiti 1MB | PROPOSED |
 | A3-D03 | Delivery Point Canonical Identity | UUID generico vs DP+6 digits | tenant-scoped DP + 6-digit sequence | Firestore Document ID: `codice_punto`. UUID separato: not currently required. | APPROVED |
 | A3-D04 | Stop physical location | Root vs Viaggio vs Tenant | Tenant-Scoped | Flessibilità in pre-routing | PROPOSED |
-| A3-D05 | Journey scope | Company-Scoped vs Tenant-Scoped | Tenant-Scoped | Fino a validazione Multi-Tenant reale | REQUIRES_HUMAN_DECISION |
+| A3-D05 | Journey scope | Company-Scoped vs Tenant-Scoped | Company-Scoped | Il viaggio aziendale può aggregare fermate che conservano il proprio tenant | APPROVED_DG_003 |
 | A3-D06 | Strategic asset location & Backup | Nuovo meccanismo vs Uso esistente | Preservare backup esistente | Procedura già testata e funzionante. Classificato come STRATEGIC_DERIVED_ASSET. | APPROVED_BY_EXISTING_POLICY |
 | A3-D07 | Source doc retention | Conservazione Perpetua vs `CONFIGURABLE_POLICY` | `CONFIGURABLE_POLICY` | Firebase Storage temporaneo (es. 1-3 mesi), offload Drive futuro | APPROVED_BY_EXISTING_POLICY |
 | A3-D08 | Branding storage model | Base64 DB vs Storage Bucket | Storage Bucket + DB Link | Prevenzione gonfiaggio Firestore | PROPOSED |
 
-### 17. OPEN HUMAN DECISIONS
-1. **Decisione su Multi-Tenant Journeys (A3-D05):** Stabilire se i furgoni trasporteranno merce promiscua di tenant diversi nel medesimo `Viaggio_Definitivo`. Se sì, i Viaggi devono scalare allo scope Azienda e non Tenant.
+### 17. DECISION STATUS
+1. **Journey scope (A3-D05):** chiusa da DG-003; il target è Company-Scoped e ogni fermata conserva il proprio tenant.
+2. **Storage target path:** aperta; nessun cutover autorizzato.
+3. **Billing configuration path:** aperta; nessun consolidamento di collezioni autorizzato.
 
 ## A4 - BILLING SOURCE OF TRUTH CONSOLIDATION
 
@@ -607,8 +621,18 @@ Alla luce dell'audit A4.1, si ufficializza il seguente stato:
 Il disegno operativo aggiornato, inclusa la separazione fra parser certificati, AI tecnica opzionale e archivio storico, è definito in `LOGIDESK_AI_PARSER_AND_ARCHIVE_PLAN.md`.
 
 ### 1. PRINCIPLES OF THE NEW INGESTION FLOW
-LogiDesk sta sostituendo progressivamente il vecchio modello di importazione basato su pulsanti/card specifici per tenant con un **AI INGESTION AGENT**. Il futuro ingresso dati seguira concettualmente questo flusso:
-FILE / DOCUMENTO -> AI INGESTION AGENT -> riconoscimento formato/sorgente -> identificazione tenant -> estrazione -> normalizzazione -> classificazione per dominio -> DATO CONOSCIUTO oppure DATO DA VERIFICARE.
+LogiDesk mantiene due ingressi complementari, con precedenza operativa ai profili deterministici certificati:
+
+1. `CLASSIC_CERTIFIED`: l'operatore seleziona un pulsante/profilo noto; il sistema risolve tenant, modalità documentale e parser senza invocare l'AI.
+2. `AI_PROFILE_DISCOVERY`: usato soltanto per un nuovo committente, un formato non riconosciuto o una firma strutturale cambiata. L'AI propone mapping e profilo, l'operatore conferma e il profilo attraversa `DRAFT -> REVIEWED -> TESTED -> CERTIFIED`.
+
+Solo dopo `CERTIFIED` il nuovo profilo appare come pulsante dedicato nelle importazioni future. Da quel momento il normale flusso torna deterministico e non interroga l'AI.
+
+Flusso nuovo formato:
+FILE / DOCUMENTO -> AI PROPOSAL -> conferma tenant/modalità -> mapping -> test -> certificazione -> PULSANTE RAPIDO.
+
+Flusso quotidiano:
+PULSANTE RAPIDO -> PROFILO CERTIFICATO -> parser deterministico -> normalizzazione -> classificazione per dominio.
 
 ### 2. TECHNICAL QUARANTINE VS DOMAIN VALIDATION
 E' fondamentale chiarire la differenza tra la quarantena tecnica e il dato di dominio da verificare:
@@ -621,12 +645,14 @@ Le vecchie pagine (\gestione.html\, \gestione_anomalie.html\, \gestione_nuovi_cl
 ## A6 - COMMITTENTI / TENANTS: UI ALIGNMENT E FUTURE RECONCILIATION
 
 ### 1. ALIGNMENT NOMENCLATURA UI: FATTURAZIONE
-La vecchia pagina/card denominata attualmente nel runtime (o conosciuta come) "Fatturazione Clienti Motore" assume formalmente il nome:
-**"Fatturazione Committenti"**
+Il runtime deve esporre una sola pagina di gestione fatture:
+**`fatturazione_committenti.html` — "Fatturazione Committenti"**.
 
-- L'aggiornamento impattera' il nome della card/menu, l'header della pagina ed eventuali breadcrumbs.
-- Viene rimosso il termine fuorviante "Motore".
-- *La pagina intitolata semplicemente "Fatturazione" (che assolve funzioni distinte) viene mantenuta inalterata (FATTURAZIONE_PAGE_CURRENT_ACTION = KEEP_UNCHANGED).*
+- Il contenuto funzionale di partenza è l'attuale `fatturazione_v2.html`.
+- La vecchia pagina `fatturazione_committenti.html` viene rimossa come file/runtime duplicato.
+- L'attuale `fatturazione_v2.html` cessa di essere un URL pubblico dopo l'aggiornamento di tutti i riferimenti.
+- Le capacità non duplicate presenti nella vecchia pagina (registro tenant, integrazioni, magazzini/navette o configurazioni ancora consumate) devono essere inventariate e ricollocate nella pagina canonica o nelle Impostazioni prima della cancellazione, senza creare una seconda fonte dati.
+- Dashboard, permessi, breadcrumb, link interni, test e service worker devono riferire soltanto il nome canonico.
 
 ### 2. LOGICA TENANT SELECTOR (PUNTI DI CONSEGNA)
 Il selettore "Seleziona tenant" presente in Punti di Consegna (e future UI) non dovra' derivare da liste hardcoded.
@@ -641,3 +667,14 @@ Prima di poter convergere tecnicamente sulla Single Source of Truth indicata nel
 - L'ubicazione attuale delle configurazioni di fatturazione
 
 L'esito dell'audit sancira' formalmente l'azione di RECONCILIATION_REQUIRED unificando i dati in CANONICAL_COMMITTENTE_REGISTRY.
+
+## A7 - PREFLIGHT GIORNALIERO: CAPITOLO APERTO
+
+Le regole definitive di rigenerazione/sostituzione della giornata restano aperte a indicazioni future. Sono però già vincolanti questi invarianti minimi:
+
+- il preflight osserva e segnala, ma non sposta né riscrive dati;
+- tenant, profilo, data operativa e company scope devono essere espliciti;
+- una consegna o un viaggio trovato nello scope errato produce errore/audit, mai auto-risanamento;
+- nessuna sovrascrittura di viaggi o fermate già esistenti avviene senza decisione esplicita dell'operatore;
+- le regole future dovranno distinguere nuovo import, rigenerazione dello stesso profilo e coesistenza di più tenant nella stessa data;
+- fino alla chiusura del capitolo, non è autorizzata una riscrittura generale del report giornaliero.

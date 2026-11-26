@@ -1,6 +1,13 @@
 # INGESTION ENTRY CONTRACT — IMPLEMENTATION PLAN
 
-**Stato**: fase 2A implementata localmente; collaudo Cantiere in attesa di approvazione
+> **CLASSIFICAZIONE 2026-11-02: DA_MERGE**
+> Questo file conserva dettaglio tecnico transitorio. Per stato, decisioni e ordine
+> della revisione prevalgono rispettivamente
+> [../progetto/STATO.md](../progetto/STATO.md),
+> [../progetto/DECISIONI.md](../progetto/DECISIONI.md) e
+> [../progetto/PROGRAMMA.md](../progetto/PROGRAMMA.md).
+
+**Stato**: fase 2A implementata localmente; revisione LogiDesk R1 progettata e in attesa di approvazione separata per il codice
 **Ambiente previsto**: Cantiere (`log-solutions-cantiere`)
 **Produzione**: esclusa
 **Riferimenti Core**: `DOMAIN_MODEL.md`, `ARCHITECTURE.md`, `AGENTS.md`
@@ -154,3 +161,124 @@ Il rollback della prima implementazione avviene tramite `git revert` del commit 
 ## 12. Approvazione richiesta
 
 La prima implementazione locale ha introdotto il contratto v2 in `frontend/elaborazione.html`, la validazione fail-closed in `functions/services/pdf_service.py` e un modulo di contratto coperto da test. È richiesta approvazione separata prima di qualsiasi deploy o collaudo sul progetto Cantiere. Nessun deploy è stato eseguito.
+
+---
+
+## 13. Revisione LogiDesk R1 — identità, duplicati, tenancy e fatturazione
+
+### 13.1 Decisioni utente recepite (1 novembre 2026)
+
+- LogiDesk deve essere dissociato dall'identità della precedente applicazione e dell'azienda che l'ha originata.
+- I pulsanti di importazione restano il percorso rapido per i formati standardizzati e certificati.
+- L'AI interviene soltanto per un formato/committente nuovo o incerto; dopo verifica crea un Profilo certificabile che alimenta un nuovo pulsante rapido.
+- Un committente può fornire DDT, una semplice lista di consegne oppure una sorgente mista.
+- Ogni Punto di Consegna appartiene al proprio tenant anche quando l'indirizzo coincide con quello di un altro tenant.
+- Contatti, telefoni, note e orari eccezionali sono override della consegna giornaliera e devono arrivare a routing, distinta e mappa autista senza mutare automaticamente il master.
+- Il preflight resta un capitolo aperto; nel frattempo deve essere read-only e fail-closed.
+- L'auto-risanamento DNR nel runtime è vietato.
+- La vecchia pagina `fatturazione_committenti.html` va rimossa; il motore `fatturazione_v2.html` assume nome e URL canonici `fatturazione_committenti.html`.
+
+### 13.2 Classificazione dei residui di identità
+
+1. **Branding/runtime rinominabile localmente**: cache PWA, release tag, logger, titoli, testi, nomi download e commenti non contrattuali.
+2. **Identificatori persistenti da migrare con adapter**: nome database IndexedDB, chiavi/cache locali e nomi Storage come `viaggi_giornalieri_Johnson.json`. I nuovi writer useranno nomi LogiDesk/neutrali; i reader manterranno fallback read-only temporanei e misurabili.
+3. **Identificatori esterni non rinominabili dal solo codice**: Firebase Project ID, bucket, Auth domain, domini email già assegnati e Google Map ID. Restano locatori tecnici fino a un cutover infrastrutturale separato; non devono essere mostrati come identità del prodotto.
+4. **Materiale storico/archiviato**: può conservare il nome storico quando necessario a ricostruire provenienza e audit, ma non deve essere importato o eseguito dal runtime.
+
+### 13.3 Fase R1-A — Runtime identity cleanup
+
+File candidati principali:
+
+- `frontend/sw.js`
+- `frontend/script.js`
+- `frontend/core/sync-manager.js`
+- `bump_version.py`
+- logger backend in `functions/main.py` e `functions/infrastructure/google_maps_api.py`
+- titoli/testi/download attivi individuati dall'audit `rg`
+
+Criteri di uscita:
+
+- nessun nome storico nell'interfaccia, nelle release tag o nelle nuove cache;
+- aggiornamento versione continua a modificare correttamente il cache name LogiDesk;
+- nessuna perdita della coda offline: eventuale cambio IndexedDB prevede import/cutover o alias esplicito;
+- Project ID e altri locatori esterni restano invariati e classificati.
+
+### 13.4 Fase R1-B — Fatturazione unica
+
+Passi:
+
+1. inventariare le capacità realmente uniche della vecchia pagina (tenant registry, integrazione Cattel, magazzini/navette, editing configurazioni);
+2. ricollocare solo quelle ancora necessarie nella pagina canonica o in `impostazioni.html`, riusando la stessa Source of Truth;
+3. rimuovere il vecchio file `fatturazione_committenti.html`;
+4. rinominare il contenuto V2 in `fatturazione_committenti.html` e rimuovere `fatturazione_v2.html`;
+5. aggiornare dashboard, permessi, link di Elaborazione, service worker e test;
+6. verificare che non restino link a `fatturazione_v2.html` e che `fatturazione_committenti.html` non contenga link circolari verso sé stessa.
+
+Non è autorizzata alcuna cancellazione delle configurazioni Firestore esistenti.
+
+### 13.5 Fase R1-C — Tenant strict e rimozione auto-risanamento
+
+- sostituire `_get_viaggio_doc_self_healing()` con lookup strict nello scope azienda, senza fallback o spostamenti fra tenant;
+- eliminare spostamenti/cancellazioni DNR come effetto collaterale di ottimizzazione, distinta o ricalcolo;
+- restituire errore esplicito quando viaggio e tenant non coincidono;
+- conservare l'individuazione delle anomalie storiche in uno strumento read-only separato, senza eseguirlo nel flusso utente;
+- aggiungere test negativi che dimostrino l'assenza di letture/scritture cross-tenant.
+
+### 13.6 Fase R1-D — Profili dinamici e dati giornalieri
+
+Contratto target minimo del Profilo:
+
+```json
+{
+  "profile_id": "tenant-formato-v1",
+  "tenant_id": "TENANT_ID",
+  "capabilities": ["DELIVERY_POINTS", "DAILY_OVERRIDES", "DDT", "PRODUCT_LINES"],
+  "source_signature": "...",
+  "parser_id": "...",
+  "version": 1,
+  "status": "DRAFT | REVIEWED | TESTED | CERTIFIED",
+  "quick_button": { "enabled": true, "label": "..." }
+}
+```
+
+- La UI carica come pulsanti soltanto profili `CERTIFIED` del tenant registry canonico.
+- I profili attuali diventano bootstrap/configurazione iniziale, non un elenco duplicato indipendente tra frontend e backend.
+- Un profilo senza capacità `DDT` crea normalmente consegne e fermate dai soli punti disponibili.
+- Le Fermate Giornaliere conservano `note_giornaliere`, `contatto_override`, `telefono_override` e `override_orari`.
+- Il routing usa gli override per la data corrente e conserva sempre i valori master come riferimento separato.
+
+### 13.7 Fase R1-E — Inventario e cancellazione degli altri doppioni
+
+La cancellazione è consentita soltanto dopo la classificazione documentale canonica
+(`CANONICO`, `DA_MERGE`, `EVIDENZA`, `SUPERATO`, `STORICO`) e un inventario
+tecnico separato delle dipendenze runtime. In particolare, un file non è cancellabile
+finché contiene capacità uniche, consumer attivi o adapter necessari alla lettura dei
+dati storici.
+
+La prima cancellazione confermata è la coppia di pagine fatturazione descritta in R1-B. Le altre pagine (`gestione*`, mappe, rientri, inserimento/visualizzazione e backup frontend) richiedono un inventario di consumer e capacità prima della cancellazione.
+
+### 13.8 Preflight — decisioni rinviate
+
+In questa revisione non si ridefinisce il report giornaliero. Sono ammessi soltanto:
+
+- rimozione di mutazioni implicite;
+- errori fail-closed per tenant/profilo/data mancanti;
+- report chiaro di collisioni, dati già presenti e possibili sovrascritture;
+- nessuna cancellazione o rigenerazione automatica.
+
+Le politiche definitive di merge, replace, rigenerazione parziale e giornata multi-tenant restano in attesa di indicazioni future.
+
+### 13.9 Baseline e protezione del lavoro esistente
+
+Branch: `codex/integrate-ingestion-v2-b411d05`; baseline osservata: `b1a5218`.
+
+Modifiche utente preesistenti da preservare e non attribuire a R1:
+
+- `frontend/tests/importazione-assistita-syntax.test.cjs`
+- `functions/tests/test_local_ingestion_lab_server.py`
+- `tools/local-ingestion-lab.html`
+- `tools/local_ingestion_lab_server.py`
+
+### 13.10 Gate prima dell'implementazione runtime
+
+Questa fase documentale deve essere revisionata dall'utente. Soltanto dopo approvazione esplicita si avvia R1-A/R1-B con un unico writer, diff controllato e test locali. Nessun deploy, commit, push o accesso ai dati remoti è incluso.

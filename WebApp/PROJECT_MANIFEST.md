@@ -1,12 +1,18 @@
-# 📜 Manifesto Identitario del Progetto — PROJECT_MANIFEST.md
+# 📜 Manifesto Identitario del Progetto LogiDesk — PROJECT_MANIFEST.md
 
-> **Piattaforma Logistica Modulare e Multi-Committente AppLogSolutionsWeb**  
-> **Proprietà Aziendale**: Loge Solution (Vettore Operativo)  
+> **NOTA DI GOVERNANCE — 2026-11-02**
+> Questo Manifesto resta autorevole per identità e visione di LogiDesk.
+> Stato verificato, decisioni, programma e incarico corrente sono ora separati
+> e raggiungibili da [docs/LEGGIMI.md](docs/LEGGIMI.md). Le dichiarazioni di stato
+> più vecchie presenti nel Manifesto non prevalgono su quelle sedi.
+
+> **Piattaforma Logistica Modulare, Distribuibile a Più Aziende e Multi-Committente**
+> **Identità del prodotto**: indipendente e cedibile/noleggiabile; ogni installazione appartiene a una sola Azienda utilizzatrice
 > **Natura del Documento**: COSTITUZIONE E SISTEMA DI GOVERNANCE DEL PROGETTO  
-> **Stato Documento**: IN SVILUPPO PROGRESSIVO — GOVERNANCE DEFINITIVA  
+> **Stato Documento**: IN SVILUPPO PROGRESSIVO — REVISIONE STRAORDINARIA
 > **Versione Documentale**: v2.0 (Governance & Capitolo M-001 Definitivi)  
 > **Capitoli**: 36 capitoli governati — M-001 definitivo, M-002/M-036 in compilazione progressiva  
-> **Ultimo Aggiornamento**: Luglio 2026
+> **Ultimo Aggiornamento**: 2 novembre 2026
 
 ---
 
@@ -19,7 +25,7 @@
 * [M-002 — Missione](#m-002--missione) `[BOZZA]`
 * [M-003 — Obiettivi Strategici](#m-003--obiettivi-strategici) `[DA COMPILARE]`
 
-* [M-005 — Presentazione di Loge Solution](#m-005--presentazione-di-loge-solution) `[DA COMPILARE]`
+* [M-005 — Profilo dell'Azienda utilizzatrice](#m-005--profilo-dellazienda-utilizzatrice) `[DA COMPILARE]`
 * [M-008 — Panoramica del Dominio Logistico](#m-008--panoramica-del-dominio-logistico) `[DA COMPILARE]`
 * [M-009 — Visione Multi-Tenant](#m-009--visione-multi-tenant) `[DA COMPILARE]`
 * [M-010 — Visione Offline First](#m-010--visione-offline-first) `[DA COMPILARE]`
@@ -155,7 +161,7 @@ In base alla specificità dell'argomento, i singoli capitoli possono integrare s
 
 
 ### 1.0 Perimetro
-* **Tratta**: La filosofia fondativa, la natura immutabile dell'informazione, la centralità dell'evento logistico reale, la catena del valore informativo e la prospettiva strategica a lungo termine (2026–2046) della piattaforma AppLogSolutionsWeb.
+* **Tratta**: La filosofia fondativa, la natura immutabile dell'informazione, la centralità dell'evento logistico reale, la catena del valore informativo e la prospettiva strategica a lungo termine (2026–2046) di LogiDesk.
 * **NON tratta**: Dettagli implementativi di codice, scelte di framework, specifiche delle API, formati di file o algoritmi di calcolo dei percorsi.
 * **Demanda a**: 
   * Capitolo 2 (*Missione*): Per le finalità operative verso autisti e logistica di sede.
@@ -164,10 +170,10 @@ In base alla specificità dell'argomento, i singoli capitoli possono integrare s
   * Capitolo 14 (*Pipeline Completa dei Dati*): Per la sequenza tecnica dei passaggi informativi.
 
 ### 1.1 Scopo
-Definire il pilastro filosofico ed istituzionale su cui poggia l'intera piattaforma AppLogSolutionsWeb. Il presente capitolo stabilisce l'assioma fondativo del sistema, affrancando la gestione logistica dalla dipendenza dai supporti documentali per elevarla a governo proattivo della conoscenza e degli eventi operativi sul territorio.
+Definire il pilastro filosofico ed istituzionale su cui poggia LogiDesk. Il presente capitolo stabilisce l'assioma fondativo del sistema, affrancando la gestione logistica dalla dipendenza dai supporti documentali per elevarla a governo proattivo della conoscenza e degli eventi operativi sul territorio.
 
 ### 1.2 Contesto
-La distribuzione merci nell'ambito del trasporto merci su strada e della distribuzione capillare è stata storicamente subordinata alla rigidità del supporto documentale cartaceo ed al condizionamento dei formati elettronici proprietari. Questo approccio basato sul "documento" ha generato nel tempo una grave frammentazione dei flussi, una dipendenza dall'inserimento manuale dei dati ed un'opacità strutturale tra il momento in cui una merce viene ordinata ed il momento in cui viene fisicamente consegnata. AppLogSolutionsWeb nasce per ribaltare questo paradigma, ponendo la sovranità dell'informazione e la certezza dell'evento al centro dell'architettura aziendale del vettore **Loge Solution**.
+La distribuzione merci nell'ambito del trasporto merci su strada e della distribuzione capillare è stata storicamente subordinata alla rigidità del supporto documentale cartaceo ed al condizionamento dei formati elettronici proprietari. Questo approccio basato sul "documento" ha generato nel tempo una grave frammentazione dei flussi, una dipendenza dall'inserimento manuale dei dati ed un'opacità strutturale tra il momento in cui una merce viene ordinata ed il momento in cui viene fisicamente consegnata. LogiDesk nasce per ribaltare questo paradigma, ponendo la sovranità dell'informazione e la certezza dell'evento al centro dell'architettura di qualsiasi Azienda utilizzatrice.
 
 ### 1.3 Visione Strategica: Il Principio Universale
 La visione del progetto si fonda su un principio immortale e svincolato da qualsiasi epoca o tecnologia:
@@ -202,7 +208,7 @@ La piattaforma guida ed organizza il processo evolutivo dell'informazione second
 Il software ha lo scopo primario di elevare continuamente l'azienda dal livello grezzo del *Documento* al livello supremo del *Valore*. L'Azione e la Decisione rappresentano i veicoli intermedi; la generazione di **Valore** (operativo per il vettore, commerciale per il committente, ergonomico per l'autista e di servizio per il destinatario) costituisce il fine ultimo ed immutabile dell'intera piattaforma.
 
 ### 1.5 Eventi Logistici vs Sorgenti Informative
-La piattaforma non è un gestore di file o un archiviatore di documenti. **AppLogSolutionsWeb gestisce Eventi Logistici**.
+La piattaforma non è un gestore di file o un archiviatore di documenti. **LogiDesk gestisce Eventi Logistici**.
 
 * **Sorgenti Informative**: I PDF, i fogli di calcolo, le chiamate via web-service, i messaggi strutturati o la carta fisica rappresentano unicamente *veicoli temporanei di trasporto del dato*. Essi possono mutare nel tempo, scomparire o essere sostituiti da nuovi standard senza che la logica di business ne sia scossa.
 * **Eventi Logistici**: L'arresto reale del veicolo presso un punto geografico, l'atto fisico di consegna di un collo, l'attraversamento di una finestra oraria, il rilevamento della sosta e la validazione della ricezione costituiscono *Eventi Logistici Immutabili*.
@@ -211,13 +217,13 @@ La piattaforma astrae completamente la natura della sorgente informativa, conver
 
 ### 1.6 Principi Fondamentali della Visione
 1. **Neutralità e Pariteticità Multi-Tenant**: Nessun committente commerciale possiede privilegi di dominio o d'infrastruttura rispetto agli altri. La piattaforma garantisce un isolamento ed una dignità informatica del tutto paritetica.
-2. **Sovranità del Vettore Operativo**: La pianificazione reale degli itinerari, l'assegnazione delle risorse umane e dei veicoli, l'ottimizzazione del carico e la gestione della flotta spettano in via esclusiva a Loge Solution.
+2. **Sovranità dell'Azienda utilizzatrice**: La pianificazione reale degli itinerari, l'assegnazione delle risorse umane e dei veicoli, l'ottimizzazione del carico e la gestione della flotta spettano all'Azienda che utilizza LogiDesk.
 3. **Resilienza e Continuità Operativa**: Il sistema garantisce l'operatività sul campo in qualsiasi scenario geografico o di rete, preservando la capacità di registrare eventi anche in assenza temporanea di connettività.
 4. **Tracciabilità Immutabile (Data Lineage)**: L'origine di qualsiasi evento logistico deve poter essere ricostruita con esattezza matematica dal momento dell'ingestione fino alla conservazione storica decennale.
 
 ### 1.7 Implicazioni sul Dominio
 * L'entità *Tenant* viene formalizzata come identificativo puro del committente aziendale, privata di qualsiasi ruolo strutturale di governo sull'infrastruttura software.
-* L'entità *Punto di Consegna* assume una dignità geografica distinta rispetto alle anagrafiche dei clienti commerciali, consentendo l'identificazione della sosta fisica unica sul territorio anche in presenza di merci provenienti da committenti diversi.
+* L'entità *Punto di Consegna* è un master tenant-scoped. Due committenti che servono lo stesso indirizzo mantengono due punti distinti; soltanto le Fermate Giornaliere possono essere riconosciute come co-locate dal Journey Engine, senza fusione anagrafica.
 * Il *Viaggio Operativo Finale* appartiene concettualmente al Bounded Context del Vettore, svincolato dalle proposte di carico o dalle partizioni documentali fornite dai singoli committenti.
 
 ### 1.8 Implicazioni Architetturali
@@ -254,7 +260,7 @@ Linguaggi di programmazione, framework frontend o backend, motori di database, i
 ## M-002 — Missione
 
 ### M-002.0 Perimetro
-* **Tratta**: La ragione d'essere operativa quotidiana della piattaforma AppLogSolutionsWeb, l'impegno verso i beneficiari diretti (Loge Solution come Vettore Operativo, gli Autisti sul campo, i Committenti ed i Destinatari delle consegne), i risultati operativi permanenti, le responsabilità della piattaforma ed il criterio esplicito di valutazione delle funzionalità.
+* **Tratta**: La ragione d'essere operativa quotidiana di LogiDesk, l'impegno verso i beneficiari diretti (Azienda utilizzatrice, Autisti, Committenti e Destinatari), i risultati operativi permanenti, le responsabilità della piattaforma ed il criterio esplicito di valutazione delle funzionalità.
 * **NON tratta**: La prospettiva a lunghissimo termine (demandata a M-001), la storia del progetto (M-004), la modellazione di dettaglio del dominio (M-008), gli algoritmi di calcolo delle rotte (M-024), le implementazioni dei parser (M-016), le configurazioni di sicurezza multi-tenant (M-020) o i KPI numerici puntuali (M-028).
 * **Demanda a**: 
   * Capitolo M-001 (*Visione del Progetto*): Per i pilastri filosofici ed il principio universale.
@@ -267,10 +273,10 @@ Linguaggi di programmazione, framework frontend o backend, motori di database, i
   * Capitolo M-021 (*Viaggi*): Per la modellazione operativa dell'itinerario e delle fermate.
 
 ### M-002.1 Scopo
-Definire l'impegno operativo quotidiano di AppLogSolutionsWeb nel trasformare le informazioni eterogenee di trasporto in Valore misurabile. Se il Capitolo M-001 stabilisce la *Visione* (dove la piattaforma intende condurre il sistema nel lungo periodo), il Capitolo M-002 stabilisce la *Missione* (che cosa fa la piattaforma ogni giorno sul territorio per concretizzare quella Visione).
+Definire l'impegno operativo quotidiano di LogiDesk nel trasformare le informazioni eterogenee di trasporto in Valore misurabile. Se il Capitolo M-001 stabilisce la *Visione*, il Capitolo M-002 stabilisce la *Missione* quotidiana sul territorio.
 
 ### M-002.2 Contesto
-La distribuzione merci capillare nell'ambito del trasporto su strada si svolge in un ambiente altamente instabile, caratterizzato da variabilità dei volumi, disomogeneità delle sorgenti dati fornite dai diversi committenti commerciali, vincoli di sosta sul territorio e complessità operative per gli autisti. In questo contesto, AppLogSolutionsWeb agisce come il motore operativo permanente di **Loge Solution**, fornendo ordine concettuale, certezza informale e supporto continuativo dal momento dell'ingestione dei dati fino alla consegna fisica ed alla rendicontazione finale.
+La distribuzione merci capillare nell'ambito del trasporto su strada si svolge in un ambiente altamente instabile, caratterizzato da variabilità dei volumi, disomogeneità delle sorgenti dati fornite dai diversi committenti commerciali, vincoli di sosta sul territorio e complessità operative per gli autisti. In questo contesto, LogiDesk agisce come motore operativo dell'**Azienda utilizzatrice**, dal momento dell'ingestione fino alla consegna fisica e alla rendicontazione finale.
 
 ### M-002.3 Missione e Principio Guida
 La Missione della piattaforma deriva direttamente dalla catena del valore informativo definita in M-001 (*Documento ➔ Dato ➔ Informazione ➔ Conoscenza ➔ Valore*) ed è sintetizzata dal seguente **Principio Guida dell'Operatività**:
@@ -282,7 +288,7 @@ La piattaforma non si limita a "digitalizzare documenti cartacei" o ad archiviar
 ### M-002.4 Beneficiari della Missione e Valore Generato
 La Missione si declina in impegni concreti e trasparenti verso i quattro attori principali del dominio logistico:
 
-#### 1. Loge Solution (Vettore Operativo)
+#### 1. Azienda utilizzatrice
 * **Governo Autonomo della Distribuzione**: Garantire al vettore la piena sovranità organizzativa nella trasformazione delle proposte di carico eterogenee in Viaggi Operativi Finali unificati ed ottimizzati.
 * **Efficienza Esecutiva**: Ridurre chilometraggi a vuoto, tempi improduttivi di sosta, sovrapposizioni di percorso e consumo inefficiente della flotta aziendale.
 * **Certezza Contabile ed Operativa**: Fornire dati matematicamente certi e non manipolabili per la consuntivazione delle presenze degli autisti, il controllo di gestione e la fatturazione delle prestazioni di trasporto.
@@ -306,12 +312,12 @@ La Missione si declina in impegni concreti e trasparenti verso i quattro attori 
 Per adempiere alla propria ragione d'essere, la piattaforma deve perseguire su base quotidiana otto risultati operativi permanenti:
 
 1. **Riduzione dell'Errore Umano**: Prevenire errori di ordinamento, duplicazioni, omissioni, associazioni errate tra merci e punti di scarico o smarrimento di dati lungo la filiera.
-2. **Unificazione della Realtà Territoriale**: Identificare univocamente il *Punto di Consegna* geografico reale sul territorio, indipendente ed affrancato dai molteplici codici cliente attribuiti dai singoli committenti commerciali.
+2. **Isolamento e Confrontabilità Territoriale**: Identificare univocamente ogni *Punto di Consegna* nello scope del proprio tenant. La coincidenza geografica tra punti di tenant diversi può ottimizzare il viaggio, ma non unifica master, codici, contatti o regole commerciali.
 3. **Ottimizzazione Operativa della Flotta**: Minimizzare la percorrenza chilometrica, la durata dei viaggi e la congestione delle risorse del vettore.
 4. **Continuità Ininterrotta del Servizio**: Garantire che qualsiasi interruzione di rete o degrado tecnologico non blocchi l'esecuzione delle consegne sul campo.
 5. **Tracciabilità End-to-End Immutabile**: Mantenere la storia completa delle trasformazioni subite dai dati, rendendo ogni evento di consegna auditabile in qualsiasi momento.
 6. **Pariteticità Multi-Tenant Strutturale**: Impedire che vincoli o specificità di un singolo committente alterino la struttura globale o l'isolamento della piattaforma.
-7. **Sovranità Operativa del Vettore**: Separare nettamente le richieste commerciali di carico ricevute dalle decisioni di pianificazione, assegnazione ed esecuzione adottate da Loge Solution.
+7. **Sovranità Operativa dell'Azienda**: Separare nettamente le richieste commerciali ricevute dalle decisioni di pianificazione, assegnazione ed esecuzione adottate dall'Azienda utilizzatrice.
 8. **Produzione di Valore Verificabile**: Rendere quantificabile e dimostabile il beneficio generato dal sistema per tutti gli attori coinvolti.
 
 ### M-002.6 Principi Fondamentali della Missione
@@ -368,8 +374,8 @@ Qualsiasi proposta di modifica, nuova schermata o componente tecnico che introdu
 
 ---
 
-## M-005 — Presentazione di Loge Solution
-* **Scopo del Capitolo**: Presentare la società Loge Solution come vettore logistico proprietario della piattaforma software, datore di lavoro degli autisti e titolare dei veicoli distributivi, distinta dai committenti commerciali serviti.
+## M-005 — Profilo dell'Azienda utilizzatrice
+* **Scopo del Capitolo**: Definire l'organizzazione che utilizza LogiDesk, i propri dati fiscali, il personale, i mezzi e gli asset logistici, mantenendola distinta sia dal prodotto software sia dai committenti commerciali serviti.
 * **Documenti Core Collegati**: [`DOMAIN_MODEL.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/DOMAIN_MODEL.md)
 * **Documenti Specialistici Collegati**: Nessuno
 * **Stato**: `[DA COMPILARE]`
@@ -385,7 +391,7 @@ Qualsiasi proposta di modifica, nuova schermata o componente tecnico che introdu
 ---
 
 ## M-007 — Modello di Business
-* **Scopo del Capitolo**: Spiegare le dinamiche economiche di valorizzazione dei servizi resi da Loge Solution ai committenti: calcolo dei corrispettivi distributivi basati su km, tappe, colli, peso, navette ed accessori di consegna.
+* **Scopo del Capitolo**: Spiegare le dinamiche economiche di valorizzazione dei servizi resi dall'Azienda utilizzatrice ai committenti: calcolo dei corrispettivi distributivi basati su km, tappe, colli, peso, navette ed accessori di consegna.
 * **Documenti Core Collegati**: [`DOMAIN_MODEL.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/DOMAIN_MODEL.md), [`ARCHITECTURE.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/ARCHITECTURE.md)
 * **Documenti Specialistici Collegati**: Nessuno
 * **Stato**: `[DA COMPILARE]`
@@ -481,7 +487,7 @@ Qualsiasi proposta di modifica, nuova schermata o componente tecnico che introdu
 ---
 
 ## M-019 — Committenti
-* **Scopo del Capitolo**: Definire l’identità aziendale dei clienti di Loge Solution (DNR, Cattel, GranChef, Bauer), la gestione dei loro listini ed il rispetto della loro riservatezza commerciale.
+* **Scopo del Capitolo**: Definire l’identità aziendale dei committenti dell'Azienda utilizzatrice (DNR, Cattel, GranChef, Bauer), la gestione dei loro listini ed il rispetto della loro riservatezza commerciale.
 * **Documenti Core Collegati**: [`DOMAIN_MODEL.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/DOMAIN_MODEL.md)
 * **Documenti Specialistici Collegati**: Nessuno
 * **Stato**: `[DA COMPILARE]`
@@ -497,7 +503,7 @@ Qualsiasi proposta di modifica, nuova schermata o componente tecnico che introdu
 ---
 
 ## M-021 — Viaggi
-* **Scopo del Capitolo**: Spiegare la natura evolutiva del Viaggio: dalla proposta di carico del committente fino all'itinerario operativo reale assegnato al veicolo di Loge Solution.
+* **Scopo del Capitolo**: Spiegare la natura evolutiva del Viaggio: dalla proposta di carico del committente fino all'itinerario operativo reale assegnato al veicolo dell'Azienda utilizzatrice.
 * **Documenti Core Collegati**: [`DOMAIN_MODEL.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/DOMAIN_MODEL.md), [`ARCHITECTURE.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/ARCHITECTURE.md)
 * **Documenti Specialistici Collegati**: [`.agent/workflows/Gestione CONSEGNE.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/.agent/workflows/Gestione%20CONSEGNE.md)
 * **Stato**: `[DA COMPILARE]`
@@ -545,7 +551,7 @@ Qualsiasi proposta di modifica, nuova schermata o componente tecnico che introdu
 ---
 
 ## M-027 — Fatturazione
-* **Scopo del Capitolo**: Delineare il principio contabile di rendicontazione dei trasporti emessi da Loge Solution verso i committenti, fondato sull'esattezza dei dati di sosta e dei colli.
+* **Scopo del Capitolo**: Delineare il principio contabile di rendicontazione dei trasporti emessi dall'Azienda utilizzatrice verso i committenti, fondato sull'esattezza dei dati di sosta e dei colli.
 * **Documenti Core Collegati**: [`DOMAIN_MODEL.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/DOMAIN_MODEL.md), [`ARCHITECTURE.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/ARCHITECTURE.md)
 * **Documenti Specialistici Collegati**: Nessuno
 * **Stato**: `[DA COMPILARE]`
@@ -785,13 +791,15 @@ PROPOSAL → IMPACT ANALYSIS (Agenti leggono le regole upstream/downstream) → 
 | DOCUMENT GOVERNANCE | GOV-1 | ACTIVE | Approvazione nuovi template specialistici | None | PROJECT_MANIFEST.md |
 
 ### 11. CURRENT DEVELOPMENT SCOPE
-L'attuale fase di sviluppo segue un ordine rigoroso per evitare entanglement:
-1. Definizione e consolidamento **Punti di Consegna** (completamento relativo modello/UI).
-2. Classificazione del futuro flusso dei nuovi Delivery Points ("Da Verificare" nel dominio specifico).
-3. Successiva classificazione/gestione dei nuovi **Articoli** ("Da Verificare" nel dominio specifico).
-4. Progettazione progressiva dell'**AI Ingestion Agent**.
+L'attuale revisione straordinaria R1 segue un ordine rigoroso per evitare entanglement:
+1. consolidamento dell'identità LogiDesk e classificazione dei residui branding, persistenti e infrastrutturali;
+2. consolidamento della pagina unica `fatturazione_committenti.html`, basata sul motore V2, con rimozione del doppione soltanto dopo l'inventario delle capacità uniche;
+3. rimozione dell'auto-risanamento DNR e introduzione di lookup runtime tenant-strict;
+4. consolidamento dei Punti di Consegna come master tenant-scoped e degli override giornalieri sulle Fermate;
+5. profili di ingestione certificati che generano pulsanti rapidi; AI limitata alla scoperta dei formati nuovi/incerti;
+6. inventario consumer/capacità delle restanti pagine legacy prima di qualsiasi cancellazione.
 
-*Nota Bene*: NON anticipare in questa fase il Journey Engine definitivo, il matching Rientri DDT <-> viaggio, logiche di associazione completa, fatturazione viaggio, o refactoring massivo delle vecchie pagine legacy (`gestione.html`, `gestione_anomalie.html`).
+*Nota Bene*: il Preflight e il Journey Engine definitivo restano capitoli aperti. La revisione R1 non autorizza migrazioni dati, cancellazioni Firebase/Storage, merge automatici cross-tenant o riscrittura generale dei report giornalieri.
 
 
 ### 12. PRINCIPLE: COMMITTENTE/TENANT SINGLE SOURCE OF TRUTH
