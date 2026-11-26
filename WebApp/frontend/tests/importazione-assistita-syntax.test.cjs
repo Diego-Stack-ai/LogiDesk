@@ -26,6 +26,15 @@ test('local ingestion lab has no DNR tenant or source-channel fallback', () => {
     assert.doesNotMatch(html, /id="tenant"[^>]*value="DNR"/i);
     assert.match(html, /id="tenant"[^>]*required/i);
     assert.match(html, /source_channel:\$\('sourceChannel'\)\.value\.trim\(\)\|\|null/);
+    assert.match(html, /id="newTenant"/);
+    assert.match(html, /new_tenant:\$\('newTenant'\)\.checked/);
+    assert.match(html, /Procedura committente e formato/);
+    assert.match(html, /Non certificato: nessun pulsante operativo/);
+    assert.match(html, /data-group="document_candidates"/);
+    assert.match(html, /Originale locale:/);
+    assert.match(html, /document_candidates/);
+    assert.match(html, /Il codice punto non è presente nel documento/);
+    assert.match(html, /save-identity-mapping/);
 });
 
 test('classic ingestion UI never invents DNR for a missing tenant', () => {
@@ -43,6 +52,13 @@ test('local ingestion comparison classifies semantic differences without writes'
     assert.match(html, /status:'NUOVO_DA_PDF',action:'ADD'/);
     assert.match(html, /status:'SOLO_LOGIDESK',action:'KEEP_EXISTING'/);
     assert.match(html, /status:'CONFLITTO',action:'REVIEW'/);
+    assert.match(html, /data-field-decision/);
+    assert.match(html, /Proponi tutti i dati della riga/);
+    assert.match(html, /Mantieni tutta la riga/);
+    assert.match(html, /Cellulare trovato nel referente/);
+    assert.match(html, /Salva questo punto/);
+    assert.match(html, /Salva tutte le decisioni nella sessione locale/);
+    assert.match(html, /merge_decisions/);
     assert.match(html, /Zero scritture/);
 });
 
