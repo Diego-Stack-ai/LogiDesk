@@ -640,8 +640,11 @@
             status.hidden = false;
             setStatus(status, 'Lettura anagrafiche in corso…');
             try {
-                const tenantId = tenantSelect.value;
+                const tenantId = normalizedExport?.tenant_id;
                 if (!tenantId || !normalizedExport) throw new Error('Anteprima o committente mancanti.');
+                if (tenantSelect.value !== tenantId) {
+                    throw new Error(`L'anteprima è stata creata per ${tenantId}: rigenera l'anteprima per il committente selezionato.`);
+                }
                 const [pointsSnapshot, articlesSnapshot] = await Promise.all([
                     getDocs(collection(db, CompanyContext.getDeliveryPointsPath(tenantId))),
                     getDocs(collection(db, CompanyContext.getImportMappingsPath(tenantId)))

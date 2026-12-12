@@ -713,7 +713,8 @@
         const CLASSIC_IMPORT_PROFILES = Object.freeze({
             FRUTTA: Object.freeze({ tenantId: 'DNR', sourceChannel: 'FRUTTA', fileKind: 'PDF', ingestionProfileId: 'dnr-frutta-ddt-pdf', ingestionProfileVersion: 1 }),
             LATTE: Object.freeze({ tenantId: 'DNR', sourceChannel: 'LATTE', fileKind: 'PDF', ingestionProfileId: 'dnr-latte-ddt-pdf', ingestionProfileVersion: 1 }),
-            GRAN_CHEF: Object.freeze({ tenantId: 'GRAN CHEF', sourceChannel: 'ALTRO', fileKind: 'XLSX', ingestionProfileId: 'gran-chef-consegne-xlsx', ingestionProfileVersion: 1 }),
+            // storageType resta GRAND_CHEF: preflight e report leggono split_ddt/<data>/GRAND_CHEF/.
+            GRAN_CHEF: Object.freeze({ tenantId: 'GRAN CHEF', sourceChannel: 'ALTRO', fileKind: 'XLSX', ingestionProfileId: 'gran-chef-consegne-xlsx', ingestionProfileVersion: 1, storageType: 'GRAND_CHEF' }),
             CATTEL: Object.freeze({ tenantId: 'CATTEL', sourceChannel: 'ALTRO', fileKind: 'XLSX', ingestionProfileId: 'cattel-consegne-xlsx', ingestionProfileVersion: 1 }),
             DAC: Object.freeze({ tenantId: 'DAC', sourceChannel: 'ALTRO', fileKind: 'XLSX', ingestionProfileId: 'dac-consegne-xlsx', ingestionProfileVersion: 1 })
         });
@@ -729,7 +730,7 @@
             if (!profile) {
                 throw new Error(`Sorgente di importazione non riconosciuta: ${typeName || '(vuota)'}. Caricamento interrotto.`);
             }
-            return { key, ...profile };
+            return { key, storageType: profile.storageType || key, ...profile };
         }
 
         async function uploadFileToStorage(file, typeName) {
@@ -744,7 +745,7 @@
             if (actualFileKind !== importProfile.fileKind) {
                 throw new Error(`Formato ${actualFileKind} non valido per ${importProfile.key}. Atteso ${importProfile.fileKind}.`);
             }
-            const path = `input_pdf_fornitore/${importProfile.key}_${dateStr}_${safeName}`;
+            const path = `input_pdf_fornitore/${importProfile.storageType}_${dateStr}_${safeName}`;
             const storageRef = ref(storage, path);
             
             const fillDiv = document.getElementById('progress-fill');
@@ -772,7 +773,7 @@
                             const jobDoc = await addDoc(jobsRef, {
                                 contract_version: "2.0",
                                 status: "uploaded",
-                                type: importProfile.key,
+                                type: importProfile.storageType,
                                 tenantId: importProfile.tenantId,
                                 sourceChannel: importProfile.sourceChannel,
                                 competenza: competenzaVal,

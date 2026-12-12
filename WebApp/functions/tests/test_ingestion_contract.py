@@ -41,6 +41,29 @@ class ClassicImportProfileTests(unittest.TestCase):
         self.assertEqual(profile.tenant_id, "GRAN CHEF")
         self.assertEqual(profile.source_channel, "ALTRO")
 
+    def test_gran_chef_job_with_legacy_storage_type_is_valid(self):
+        # The UI writes type GRAND_CHEF so Storage stays under split_ddt/<data>/GRAND_CHEF/.
+        job = make_job(
+            type="GRAND_CHEF",
+            tenantId="GRAN CHEF",
+            sourceChannel="ALTRO",
+            is_excel=True,
+            storage_path="input_pdf_fornitore/file.xlsx",
+            source={
+                "originalFilename": "file.xlsx",
+                "storagePath": "input_pdf_fornitore/file.xlsx",
+                "fileType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            },
+            classification={
+                "mode": "CLASSIC",
+                "operatorConfirmedSource": True,
+                "ingestionProfileId": "gran-chef-consegne-xlsx",
+                "ingestionProfileVersion": 1,
+            },
+        )
+        profile = validate_v2_job(job, "GRAN CHEF")
+        self.assertEqual(profile.profile_id, "gran-chef-consegne-xlsx")
+
     def test_unknown_source_is_rejected(self):
         with self.assertRaises(IngestionContractError):
             get_classic_import_profile("NUOVO_TENANT")
