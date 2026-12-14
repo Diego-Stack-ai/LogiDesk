@@ -151,6 +151,7 @@
         import { db, app } from "./core/firebase-init.js";
         import { collection, getDocs, doc, getDoc, writeBatch, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { BillingEngine } from "./core/billing_engine.js";
+        import { CompanyContext } from "./core/CompanyContext.js";
 
         // Imposta mese corrente
         const now = new Date();
@@ -167,7 +168,7 @@
             
             try {
                 // Preleva direttamente e unicamente dalla tabella Luoghi di Carico dell'Anagrafica
-                const snap = await getDocs(collection(db, "clienti/DNR/fatturazione_navette_carichi"));
+                const snap = await getDocs(collection(db, CompanyContext.getShuttleListPath("carichi")));
                 
                 subSel.innerHTML = '<option value="">-- Seleziona Navetta --</option>';
                 const luoghi = [];
@@ -235,9 +236,9 @@
                 
                 // Fetch Anagrafica Clienti e Carichi per il flag "Fattura Diretta"
                 try {
-                    const snapClienti = await getDocs(collection(db, "clienti/DNR/fatturazione_navette_clienti"));
+                    const snapClienti = await getDocs(collection(db, CompanyContext.getShuttleListPath("clienti")));
                     snapClienti.forEach(d => window.listaNavetteClientiCache.push({ id: d.id, ...d.data() }));
-                    const snapCarichi = await getDocs(collection(db, "clienti/DNR/fatturazione_navette_carichi"));
+                    const snapCarichi = await getDocs(collection(db, CompanyContext.getShuttleListPath("carichi")));
                     snapCarichi.forEach(d => window.listaNavetteClientiCache.push({ id: d.id, ...d.data() }));
                 } catch(e) { console.error("Errore fetch anagrafiche", e); }
                 
@@ -302,7 +303,6 @@
             Swal.fire({ title: 'Analisi in corso...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
             try {
-                const activeTenant = selEl.value !== 'NAVETTA' ? selEl.value : (localStorage.getItem("activeTenant") || "DNR");
                 const engine = new BillingEngine();
                 let currentClientData = null;
 
