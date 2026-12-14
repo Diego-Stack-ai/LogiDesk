@@ -1,8 +1,8 @@
-# ⚙️ Manuale delle Procedure Operative — OPERATIONS.md
+# ⚙️ Manuale delle Procedure Operative LogiDesk — OPERATIONS.md
 
-> **Procedure Operative, Deploy, Backup e Disaster Recovery per AppLogSolutionsWeb**  
+> **Procedure Operative, Deploy, Backup e Disaster Recovery per LogiDesk**
 > **Inquadramento**: LIVELLO 1 — CORE DOCUMENTATION SYSTEM  
-> **Proprietà**: Loge Solution  
+> **Prodotto**: multi-azienda; gli identificatori Firebase correnti sono locatori infrastrutturali transitori
 > **Ultimo Aggiornamento**: Luglio 2026 (Versione 1.0)
 
 ---

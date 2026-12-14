@@ -1,4 +1,10 @@
-# 📜 Costituzione Operativa degli Agenti AI per AppLogSolutionsWeb (AGENTS.md)
+# 📜 Costituzione Operativa degli Agenti AI per LogiDesk (AGENTS.md)
+
+> **REVISIONE STRAORDINARIA ATTIVA — 2026-11-02**
+> Per l'ordine di lettura e lo stato corrente prevale [docs/LEGGIMI.md](docs/LEGGIMI.md).
+> Le sezioni storiche che dichiarano la governance STABILE o indicano AppLogSolutionsWeb
+> non autorizzano percorsi, deploy o comportamenti correnti. AGENTS.md resta autorevole
+> soltanto per la condotta operativa degli agenti.
 
 ---
 
@@ -125,7 +131,7 @@ L'Agente AI deve sempre scegliere il **livello minimo necessario** in base alla 
 
 
 
-> **Fonte Autorevole Primaria e Vincolante del Progetto `AppLogSolutionsWeb v3.00`**  
+> **Fonte Autorevole Primaria e Vincolante del Progetto `LogiDesk`**
 > **Ultimo Aggiornamento**: Luglio 2026 (Versione 4.1 - Costituzione 21 Sezioni)
 
 
@@ -133,7 +139,7 @@ L'Agente AI deve sempre scegliere il **livello minimo necessario** in base alla 
 
 ## 🔒 0.6 POLITICA DI STABILITÀ DELLA GOVERNANCE ED STATO UFFICIALE
 
-La Governance Documentale rappresenta la **Costituzione Operativa del progetto AppLogSolutionsWeb**. Una volta approvata, **NON DEVE ESSERE MODIFICATA** durante le normali attività di sviluppo quotidiano.
+La Governance Documentale rappresenta la **Costituzione Operativa del progetto LogiDesk**. Una volta approvata, **NON DEVE ESSERE MODIFICATA** durante le normali attività di sviluppo quotidiano.
 
 ### 📌 Stato Ufficiale della Governance
 ```text
@@ -211,7 +217,7 @@ La documentazione specialistica (`frontend/docs/`, `.agent/workflows/`, `dr_syst
 
 ```text
 AGENTS.md è la fonte autorevole primaria per qualsiasi agente AI,
-strumento automatico o operatore tecnico che lavori sul progetto AppLogSolutionsWeb.
+strumento automatico o operatore tecnico che lavori sul progetto LogiDesk.
 
 In caso di conflitto con altri documenti Markdown, istruzioni locali,
 workflow o commenti nel codice, prevale AGENTS.md fino a revisione
@@ -224,16 +230,16 @@ Tutti gli altri documenti operativi presenti nel repository (inclusi quelli nell
 
 ## 2. IDENTITÀ DEL PROGETTO E PROPRIETÀ DEI DATI
 
-### 2.1 Azienda Proprietaria e Ruolo del Vettore
-**Loge Solution** è la società proprietaria dell'applicazione web e gestisce il servizio logistico come vettore operativo. Loge Solution è:
-* Proprietaria dei mezzi di trasporto e delle targhe;
-* Datore di lavoro degli autisti e responsabile del personale;
-* Responsabile di presenze, giustificativi, ferie, malattie e ruoli utente;
-* Gestore di magazzini, sedi aziendali, cassa e amministrazione;
-* Proprietaria della pianificazione dei viaggi operativi finali.
+### 2.1 Azienda utilizzatrice e ruolo operativo
+**LogiDesk** è il prodotto software. L'**Azienda** è l'organizzazione indipendente che lo acquista, noleggia o utilizza e che configura i propri dati fiscali e operativi. L'Azienda è:
+* titolare dei propri mezzi di trasporto e delle targhe;
+* datore di lavoro o gestore degli autisti e responsabile del personale;
+* responsabile di presenze, giustificativi, ferie, malattie e ruoli utente;
+* gestore dei propri magazzini, sedi, cassa e amministrazione;
+* titolare della pianificazione dei viaggi operativi finali.
 
 ### 2.2 Committenti (Tenants)
-I committenti (es. **DNR, CATTEL, GRAN CHEF, BAUER, HOTEL**) sono i clienti aziendali che affidano a Loge Solution la merce ed i punti di consegna. I committenti forniscono:
+I committenti (es. **DNR, CATTEL, GRAN CHEF, BAUER, HOTEL**) sono i clienti dell'Azienda utilizzatrice che affidano merci o liste di consegna. I committenti forniscono:
 * DDT, punti di consegna, codici cliente, articoli, colli, peso, note e orari;
 * File sorgente PDF, Excel (XLSX), TXT o altri formati;
 * Dati commerciali e regole di listino specifiche.

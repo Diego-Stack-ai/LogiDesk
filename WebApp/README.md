@@ -1,96 +1,40 @@
-# 🚀 AppLogSolutionsWeb v3.00 — Piattaforma Logistica Modulare Dual Mode
+# LogiDesk
 
-> **Proprietà**: Loge Solution (Vettore Operativo)  
-> **Repository Root**: `AppLogSolutionsWeb`  
-> **Stato Governance**: LIVELLO 1 CORE DOCUMENTATION SYSTEM (v5.0)
+LogiDesk è un prodotto indipendente per organizzare punti di consegna, importazioni giornaliere, viaggi, note operative, DDT quando presenti e fatturazione dei committenti. Non è un'estensione di Logo Solution e non assume DNR come committente privilegiato.
 
----
+## Inizio obbligatorio
 
-## 🛑 PROTOCOLLO DI BOOTSTRAP OBBLIGATORIO PER AGENTI AI
+La porta d'ingresso documentale è [docs/LEGGIMI.md](docs/LEGGIMI.md).
 
-```text
-====================================================================================
-                        BOOTSTRAP OBBLIGATORIO AGENTI AI
-====================================================================================
-Prima di svolgere qualsiasi attività (Analisi, Modifica Codice, Refactoring, Deploy),
-qualsiasi Agente AI DEVE leggere integralmente i 5 Documenti Core nel seguente ordine:
+Ordine minimo:
 
-1. README.md       ──► Porta d'ingresso e Mappa di Bootstrap
-2. AGENTS.md       ──► Costituzione Operativa, Governance, Deploy e Git
-3. DOMAIN_MODEL.md ──► Linguaggio Ubiquo (DDD), Definizioni di Dominio e Modello Dati
-4. ARCHITECTURE.md ──► Blueprint Architetturale Tecnico (Firestore, Storage, Functions)
-5. OPERATIONS.md   ──► Procedure Operative, Workflow, Backup e Disaster Recovery
-====================================================================================
-```
+1. [docs/LEGGIMI.md](docs/LEGGIMI.md)
+2. [docs/progetto/INCARICO_CORRENTE.md](docs/progetto/INCARICO_CORRENTE.md)
+3. [docs/progetto/STATO.md](docs/progetto/STATO.md)
+4. [docs/progetto/DECISIONI.md](docs/progetto/DECISIONI.md)
+5. I documenti di dominio o tecnici indicati dall'incarico.
 
-> [!CAUTION]
-> **DIVIETO ASSOLUTO**:  
-> È tassativamente vietato saltare la lettura di uno qualsiasi dei 5 documenti Core.  
-> Nessun agente può consultare direttamente la documentazione specialistica (Livello 2) prima di aver costruito l'intero contesto leggendo la documentazione Core (Livello 1).
+Il [PROJECT_MANIFEST.md](PROJECT_MANIFEST.md) resta la fonte per identità e visione del prodotto. Lo stato verificato, le decisioni approvate e il lavoro corrente hanno invece una sede separata, così una previsione futura non può essere scambiata per codice già disponibile.
 
----
+## Stato della revisione
 
-## 📑 STRUTTURA DELLA DOCUMENTAZIONE SUL PROGETTO
+La governance documentale è in revisione straordinaria autorizzata il 2 novembre 2026.
 
-### 🔴 LIVELLO 1: DOCUMENTAZIONE CORE (OBBLIGATORIA)
-1. **[`README.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/README.md)**: Porta d'ingresso e guida al Bootstrap.
-2. **[`AGENTS.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/AGENTS.md)**: Costituzione Operativa Vincolante (Governance, Deploy, Git, Regole di Sicurezza).
-3. **[`DOMAIN_MODEL.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/DOMAIN_MODEL.md)**: Modello di Dominio DDD e Linguaggio Ubiquo (Tenant, Vettore, Punto, Fermata, Viaggio, DDT).
-4. **[`ARCHITECTURE.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/ARCHITECTURE.md)**: Blueprint Architetturale Tecnico (Firestore, Storage, Backend Python, Multi-Tenant, Target AI).
-5. **[`OPERATIONS.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/OPERATIONS.md)**: Procedure Operative, Backup, Disaster Recovery e Manuale di Rilascio.
+- I 39 Markdown preesistenti sono conservati e classificati.
+- Non è autorizzata la cancellazione di documenti o dati reali.
+- Non è autorizzata alcuna modifica del runtime finché il cancello documentale del punto 8 non viene approvato.
+- Ogni nuovo Markdown deve essere registrato nello stesso intervento nel manifesto documentale.
 
-### 🟡 LIVELLO 2: DOCUMENTAZIONE SPECIALISTICA (CONSULTABILE ALL'OCCORRENZA)
-Da consultare **SOLO DOPO** la lettura completa dei 5 documenti Core:
-* **Frontend & UI/UX**:
-  * [`frontend/docs/design-system.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/frontend/docs/design-system.md) (Design Tokens, Glassmorphism, CSS)
-  * [`frontend/docs/differenze_modali.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/frontend/docs/differenze_modali.md) (Componenti Modali Operatore vs Autista)
-* **Workflows & Backend Cloud**:
-  * [`.agent/workflows/workflow_automazione.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/.agent/workflows/workflow_automazione.md) (Motore Python, Cache & Soft Delete)
-  * [`.agent/workflows/Gestione CONSEGNE.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/.agent/workflows/Gestione%20CONSEGNE.md) (Integrazione Web App vs Standalone Locale)
-* **Disaster Recovery Dettagliato**:
-  * [`dr_system/README_DR_AUTONOMO.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/dr_system/README_DR_AUTONOMO.md) (Infrastruttura DR automatica)
-  * [`dr_system/MANUALE_GESTIONE_UMANA_DR.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/dr_system/MANUALE_GESTIONE_UMANA_DR.md) (Guida di ripristino umano d'emergenza)
+L'inventario completo è in [docs/evidenze/INVENTARI.md](docs/evidenze/INVENTARI.md). Il programma in otto punti è in [docs/progetto/PROGRAMMA.md](docs/progetto/PROGRAMMA.md).
 
----
+## Controllo locale
 
-## ⚡ GUIDA RAPIDA DI DEPLOY E AMBIENTI
+Dalla cartella WebApp:
 
-* **SVILUPPO**: `log-solutions-cantiere`
-  * Frontend: `firebase deploy --only hosting --project log-solutions-cantiere`
-  * Backend: `firebase deploy --only functions --project log-solutions-cantiere`
-* **PRODUZIONE**: `log-solution-60007` (Consultare la sezione 13 di [`AGENTS.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/AGENTS.md)).
+    node scripts/audit-docs.mjs
 
+Il controllo rileva Markdown non registrati, file mancanti, duplicazioni nel manifesto e collegamenti locali non validi. I debiti ereditati vengono mostrati come avvisi finché il relativo documento non viene consolidato.
 
----
+## Limiti correnti
 
-## 🛡️ GERARCHIA ASSOLUTA DELLE FONTI E BOOTSTRAP VERIFICABILE
-
-Prima di accedere al codice o alla documentazione specialistica, ogni Agente AI DEVE produrre il **`BOOTSTRAP REPORT`** attestando la lettura sequenziale dei 5 documenti Core:
-
-1. **[`README.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/README.md)** (Porta d'ingresso & Bootstrap Roadmap)
-2. **[`AGENTS.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/AGENTS.md)** (Costituzione Operativa, Safety & Deploy)
-3. **[`DOMAIN_MODEL.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/DOMAIN_MODEL.md)** (Linguaggio Ubiquo DDD & Modello Dati)
-4. **[`ARCHITECTURE.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/ARCHITECTURE.md)** (Blueprint Architetturale Tecnico)
-5. **[`OPERATIONS.md`](file:///H:/Il%20mio%20Drive/App/AppLogSolutionsWeb/OPERATIONS.md)** (Procedure Operative & DR)
-6. **Documentazione Specialistica** (Consultabile solo previa motivazione dichiarata nel report)
-
-In caso di conflitto tra documenti, prevale la fonte di livello superiore secondo la gerarchia sopra indicata.
-
-
----
-
-## ⚖️ LIVELLI DI INTERVENTO E PROPORZIONALITÀ
-
-Per garantire sostenibilità ed efficienza, gli interventi sono classificati in 4 livelli:
-* **LIVELLO A (Minimi)**: CSS, testi, piccole fix UI ➔ *Governance Check sintetico*.
-* **LIVELLO B (Applicativi)**: Nuove pagine, JS, query Firestore ➔ *Bootstrap Report + Governance Check*.
-* **LIVELLO C (Architetturali)**: Cloud Functions, Storage, Multi-Tenant, Refactoring ➔ *Bootstrap Report + Coerenza ARCHITECTURE.md*.
-* **LIVELLO D (Strategici)**: Modello Dominio, Architettura, Governance ➔ *ADR + Aggiornamento Documenti Core PRIMA di codificare*.
-
-
----
-
-## 🔒 STATO DELLA GOVERNANCE: STABILE
-
-> **STATO ATTUALE**: `STABILE`  
-> La Governance Documentale del progetto è ufficialmente sigillata e stabile. Gli Agenti AI utilizzano le regole esistenti senza apportare modifiche normative salvo l'apertura di una **Revisione Straordinaria** autorizzata.
+Questa revisione non esegue deploy, migrazioni Firebase, rinomine di pagine, cancellazioni o modifiche ai dati. Le regole operative generali rimangono in [AGENTS.md](AGENTS.md), mentre la semantica di dominio e l'architettura restano rispettivamente in [DOMAIN_MODEL.md](DOMAIN_MODEL.md) e [ARCHITECTURE.md](ARCHITECTURE.md).
