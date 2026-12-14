@@ -1485,8 +1485,31 @@
             const statText = document.getElementById('progress-status-text');
 
             try {
-                // I dati esistenti non vengono eliminati prima che i nuovi job siano validati.
-                statText.textContent = `Caricamento non distruttivo dei dati (${clientsStr})...`;
+                // 1. PULIZIA PREVENTIVA SELETTIVA
+                // Ripristinata (dic 2026): senza pulizia un ricaricamento dello stesso giorno
+                // lascia i vecchi ddt_estratti_*.json e il report duplica i DDT.
+                const tenantPerTipologia = { FRUTTA: 'DNR', LATTE: 'DNR', GRAND_CHEF: 'GRAN CHEF', CATTEL: 'CATTEL', DAC: 'DAC' };
+                const tenant_caricati = tipologie_caricate.map(t => tenantPerTipologia[t]);
+                statText.textContent = `Pulizia preventiva dei vecchi dati (${clientsStr})...`;
+                console.log('[Upload] Inizio pulizia preventiva per:', tipologie_caricate);
+
+                try {
+                    const eliminaGiornataFn = httpsCallable(functions, 'elimina_giornata_logistica', { timeout: 120000 });
+                    await eliminaGiornataFn({
+                        data_consegna: dateFormatted,
+                        soft_delete: false,
+                        tipologie_da_eliminare: tipologie_caricate,
+                        tenant_da_eliminare: tenant_caricati,
+                        cliente_zona_da_eliminare: tenant_caricati
+                    });
+                    console.log('[Upload] Pulizia completata. Inizio caricamento file.');
+                } catch (err) {
+                    if (err?.code === "functions/permission-denied" || err?.code === "permission-denied") {
+                        console.warn("[Upload] Pulizia preventiva non autorizzata: proseguo senza cancellazione.");
+                    } else {
+                        throw err;
+                    }
+                }
 
                 // Upload Frutta
                 for (let file of filesFrutta) {
